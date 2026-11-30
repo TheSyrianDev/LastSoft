@@ -332,7 +332,7 @@ main > .facts-wrap { padding-block: 0 var(--space-2xl); }
 .dio-lines polyline { fill: none; stroke: var(--grove-kumquat); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .dio-lines circle { fill: var(--grove-kumquat); }
 .dio-labels { list-style: none; margin: 0; padding: 0; }
-.dio-labels li { position: absolute; left: var(--x); top: var(--y); width: 21%; transform: translateY(-100%); font-size: var(--text-sm); line-height: 1.45; color: color-mix(in srgb, var(--grove-cream) 80%, transparent); }
+.dio-labels li { position: absolute; left: var(--x); top: var(--y); width: 20%; transform: translateY(-100%); font-size: var(--text-sm); line-height: 1.45; color: color-mix(in srgb, var(--grove-cream) 80%, transparent); }
 .dio-labels b { display: block; font-family: var(--font-mono); font-weight: 500; font-size: var(--text-xs); color: var(--grove-kumquat); border-bottom: 1px solid var(--grove-kumquat); padding-bottom: 2px; margin-bottom: 4px; }
 .dio-labels b { border-bottom-color: var(--grove-kumquat) !important; }
 .dio-labels li.r b { text-align: right; } .dio-labels li.r { text-align: right; }
