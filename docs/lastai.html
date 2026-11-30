@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Last AI · documentation</title>
-<meta name="description" content="Install and run Last AI: the desktop app, the lai terminal client and the lastaid core. Providers, models, memory, the team of departments, permissions and where files live.">
-<meta name="theme-color" content="#f8f9fb">
+<meta name="description" content="Install and run Last AI: the desktop app, the lai terminal client and the lai-core core. Providers, models, memory, the team of departments, permissions and where files live.">
 <link rel="icon" href="../assets/lastai.png">
+<meta name="theme-color" content="#f2ead6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15251c" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../ls.css">
 <script>document.documentElement.classList.add("js");</script>
@@ -41,7 +42,8 @@
       </svg>
     </a>
     <nav class="top-nav" id="top-nav" aria-label="Site">
-      <a href="../#how">How it works</a>
+      <a href="../#runs">What runs where</a>
+      <a href="../#team">Departments</a>
       <a href="../#parts">Parts</a>
       <a href="../docs/" aria-current="page">Docs</a>
       <a href="https://github.com/TheSyrianDev/LastAI">Source</a>
@@ -94,11 +96,18 @@
     <h2>Three programs</h2>
     <table>
       <tbody>
-        <tr><td><code>lastaid</code></td><td>The core. Holds state, listens on <code>127.0.0.1:7842</code> only.</td></tr>
-        <tr><td><code>lai</code> / <code>lastai</code></td><td>The terminal client, one program under two names.</td></tr>
-        <tr><td><code>lastai-gui</code></td><td>The desktop app. Finds the core and its token by itself.</td></tr>
+        <tr><td><code>lai-core</code></td><td>The core. Holds state, listens on <code>127.0.0.1:7842</code> only.</td></tr>
+        <tr><td><code>lai</code></td><td>The terminal client.</td></tr>
+        <tr><td><code>lai-gui</code></td><td>The desktop app. Finds the core and its token by itself.</td></tr>
       </tbody>
     </table>
+    <p class="note">
+      The programs and folders were renamed to <code>lai</code> on 21 November,
+      after 0.1.0-alpha.3 was released. The alpha.3 packages still install
+      <code>lastaid</code>, <code>lastai-gui</code> and
+      <code>~/.local/share/lastai/</code>. This page uses the new names, which
+      the next release and a build from source both use.
+    </p>
     <p>
       The clients are thin: everything they show comes from the core over
       localhost. Stop the core and the app has nothing to talk to.
@@ -114,17 +123,17 @@
       distribution first.
     </p>
     <p>From source, with Rust stable:</p>
-<pre><code>cargo build --release                     # all four binaries
-cargo build --release -p lh-core -p lh-tui  # just the core and terminal</code></pre>
+<pre><code>cargo build --release                         # all four programs
+cargo build --release -p lai-core -p lai-tui  # just the core and terminal</code></pre>
 
     <h2>First run</h2>
-<pre><code>lai setup        # twelve questions; Enter accepts each default
-lastaid         # start the core (reads config.toml)
-lai              # chat
-lastai-gui      # or the desktop app, with the core running</code></pre>
+<pre><code>lai setup   # twelve questions; Enter accepts each default
+lai-core    # start the core (reads config.toml)
+lai         # chat
+lai-gui     # or the desktop app, with the core running</code></pre>
     <p>
-      To keep the core alive across logins: <code>lh service preview</code>, then
-      <code>lh service install</code>. That writes a systemd <em>user</em>
+      To keep the core alive across logins: <code>lai service preview</code>, then
+      <code>lai service install</code>. That writes a systemd <em>user</em>
       service, no sudo, so closing the terminal never stops the core.
     </p>
 
@@ -155,7 +164,7 @@ lastai-gui      # or the desktop app, with the core running</code></pre>
 
     <h2>Memory, learning, and the team</h2>
     <ul>
-      <li><strong>Memory</strong> is Markdown notes under <code>~/.local/share/lastai/memory/</code>. Read them, edit them, delete them. The core treats files as truth.</li>
+      <li><strong>Memory</strong> is Markdown notes under <code>~/.local/share/lai/memory/</code>. Read them, edit them, delete them. The core treats files as truth.</li>
       <li><strong>Learning</strong> produces rules, style notes and skills. Each one waits for approval; what gets applied without asking is logged so you can undo it.</li>
       <li><strong>Team</strong> is departments of role workers, each a Markdown file: lead, members, model, tools, memory slice. Give a department a goal with <code>lh team run</code> and its lead plans, its workers run in parallel up to your limit, and the lead checks each result before you see it. Departments nest; a sub-department is a step whose failure comes back as a failed step.</li>
       <li><strong>Permissions</strong> are tiered: reads are free, writes ask once, anything risky always asks. Sensitive notes and rules are only ever used with a model on this machine.</li>
@@ -185,10 +194,10 @@ lastai-gui      # or the desktop app, with the core running</code></pre>
     <h2>Where files live</h2>
     <table>
       <tbody>
-        <tr><td><code>~/.config/lastai/config.toml</code></td><td>Settings. Optional <code>spend.toml</code> beside it for prices.</td></tr>
-        <tr><td><code>~/.local/share/lastai/</code></td><td><code>lh.db</code> (activity log, rules, indexes), <code>memory/</code>, <code>skills/</code>, <code>team/</code>, <code>mcp.json</code>, <code>web/</code>.</td></tr>
-        <tr><td><code>$XDG_RUNTIME_DIR/lastai/token</code></td><td>The token the clients need. Not in your home directory.</td></tr>
-        <tr><td><code>~/.config/lastai/themes/</code></td><td>Looks: one folder per look, a <code>theme.toml</code>, optionally <code>background.png</code>.</td></tr>
+        <tr><td><code>~/.config/lai/config.toml</code></td><td>Settings. Optional <code>spend.toml</code> beside it for prices.</td></tr>
+        <tr><td><code>~/.local/share/lai/</code></td><td><code>lai.db</code> (activity log, rules, indexes), <code>memory/</code>, <code>skills/</code>, <code>team/</code>, <code>mcp.json</code>, <code>web/</code>.</td></tr>
+        <tr><td><code>$XDG_RUNTIME_DIR/lai/token</code></td><td>The token the clients need. Not in your home directory.</td></tr>
+        <tr><td><code>~/.config/lai/themes/</code></td><td>Looks: one folder per look, a <code>theme.toml</code>, optionally <code>background.png</code>.</td></tr>
       </tbody>
     </table>
 
@@ -210,7 +219,7 @@ lastai-gui      # or the desktop app, with the core running</code></pre>
 </div>
 <footer class="foot">
   <div class="foot-in wrap">
-    <span>Last AI, by <a href="https://thesyriandev.github.io/">TheSyrianDev</a></span>
+    <span>Last AI, made by <a href="https://thesyriandev.github.io/">Omar Barood</a></span>
     <nav class="foot-nav" aria-label="Footer">
       <a href="../downloads.html">Downloads</a>
       <a href="../docs/" aria-current="page">Docs</a>

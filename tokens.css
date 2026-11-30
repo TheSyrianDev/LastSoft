@@ -1,49 +1,78 @@
-/* Hallmark · tokens · theme: Cobalt (modern-minimal) · paper light / grotesk-sans / cool
- * Every colour, font, size, space and easing the site uses lives here.
+/* Last AI site tokens. Palette: Grove, from LastAI/brand/identity.html.
+ * Flax cream is the field (60%), racing green is the structure (30%),
+ * kumquat is the accent (10%): the dot, focus rings, small marks. Never a field, never body text on cream.
+ * Variable names are shared by every page, so the docs and downloads pages follow these too.
  */
 :root {
-  /* paper and ink */
-  --color-paper: oklch(98.5% 0.004 250);
-  --color-paper-2: oklch(96.4% 0.007 252);
-  --color-paper-3: oklch(93.5% 0.01 254);
-  --color-rule: oklch(90.5% 0.008 255);
-  --color-rule-strong: oklch(82% 0.012 256);
-  --color-ink: oklch(24% 0.02 258);
-  --color-ink-2: oklch(38% 0.018 257);
-  --color-ink-3: oklch(50% 0.016 257);
+  color-scheme: light dark;
 
-  /* one accent, used sparingly */
-  --color-accent: oklch(51% 0.2 258);
-  --color-accent-hover: oklch(45% 0.19 258);
-  --color-accent-press: oklch(40% 0.17 258);
-  --color-accent-ink: oklch(98.5% 0.01 255);
-  --color-accent-wash: oklch(95% 0.03 256);
-  --color-focus: oklch(55% 0.21 258);
+  /* brand constants */
+  --grove-cream: #f2ead6;
+  --grove-green: #15251c;
+  --grove-kumquat: #ff6a10;
+  --grove-lichen: #b2c27c;
+  --grove-moss: #5f7d48;
+  --grove-mint: #6fcf9f;
+  --grove-clay: #d0784f;
 
-  /* the one dark band */
-  --color-graphite: oklch(22% 0.016 260);
-  --color-graphite-2: oklch(27% 0.018 260);
-  --color-graphite-rule: oklch(35% 0.02 260);
-  --color-on-graphite: oklch(95% 0.006 255);
-  --color-on-graphite-2: oklch(76% 0.014 255);
-  --color-accent-on-graphite: oklch(76% 0.13 256);
+  /* field and ink (light) */
+  --color-paper: #f2ead6;
+  --color-paper-2: #ebe1c9;
+  --color-paper-3: #e2d6ba;
+  --color-raised: #f8f3e6;
+  --color-rule: #d9ccad;
+  --color-rule-strong: #bfae8a;
+  --color-ink: #15251c;
+  --color-ink-2: #34443a;
+  --color-ink-3: #56614f;
 
-  /* status */
-  --color-live: oklch(62% 0.14 152);
+  /* text accent: a deep moss that passes AA on cream. Kumquat is kept for marks. */
+  --color-accent: #3d5a2f;
+  --color-accent-hover: #2c4422;
+  --color-accent-press: #15251c;
+  --color-accent-ink: #f2ead6;
+  --color-accent-wash: #e4e3c4;
+  --color-spark: #ff6a10;
+  --color-focus: #ff6a10;
+
+  /* solid button */
+  --color-solid: #15251c;
+  --color-solid-hover: #22382b;
+  --color-solid-ink: #f2ead6;
+
+  /* the green band */
+  --color-graphite: #15251c;
+  --color-graphite-2: #1d3326;
+  --color-graphite-rule: #2f4a38;
+  --color-on-graphite: #f2ead6;
+  --color-on-graphite-2: #b9bea4;
+  --color-accent-on-graphite: #b2c27c;
+
+  /* states, from the brand */
+  --color-live: #6fcf9f;
+  --color-idle: #b2c27c;
+  --color-busy: #ff6a10;
+  --color-ask: #d0784f;
+
+  /* mark */
+  --mark-face: #15251c;
+  --mark-eye: #f2ead6;
+  --mark-word: #15251c;
+  --mark-word-accent: #5f7d48;
 
   /* type */
-  --font-display: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
-  --font-body: "IBM Plex Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
 
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-md: 1.125rem;
+  --text-base: 1.0625rem;
+  --text-md: 1.1875rem;
   --text-lg: 1.375rem;
   --text-xl: 1.75rem;
-  --text-2xl: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
-  --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  --text-2xl: clamp(1.75rem, 1.25rem + 1.7vw, 2.625rem);
+  --text-display: clamp(2.6rem, 1.5rem + 3.9vw, 4.75rem);
 
   /* 4pt spacing */
   --space-3xs: 0.25rem;
@@ -58,14 +87,17 @@
   --space-4xl: 8rem;
 
   --gutter: clamp(1rem, 0.5rem + 2.4vw, 2.5rem);
-  --measure: 66ch;
-  --page: 76rem;
+  --measure: 64ch;
+  --page: 78rem;
 
-  --radius-sm: 4px;
+  /* one radius rule: controls 6px, panels 10px, the mark-like frames 16px */
+  --radius-sm: 6px;
   --radius-md: 6px;
   --radius-lg: 10px;
+  --radius-xl: 16px;
   --rule: 1px solid var(--color-rule);
   --rule-strong: 1px solid var(--color-rule-strong);
+  --shadow: 0 1px 0 rgb(21 37 28 / 0.04), 0 18px 40px -24px rgb(21 37 28 / 0.35);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
@@ -73,4 +105,40 @@
   --dur-fast: 140ms;
   --dur-mid: 240ms;
   --dur-slow: 600ms;
+}
+
+/* Dark: racing green becomes the field, cream the ink, lichen the text accent. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #15251c;
+    --color-paper-2: #1b2f23;
+    --color-paper-3: #22392b;
+    --color-raised: #1a2d22;
+    --color-rule: #2c4434;
+    --color-rule-strong: #43604c;
+    --color-ink: #f2ead6;
+    --color-ink-2: #d4ccb6;
+    --color-ink-3: #a9a891;
+
+    --color-accent: #b2c27c;
+    --color-accent-hover: #c9d79a;
+    --color-accent-press: #f2ead6;
+    --color-accent-ink: #15251c;
+    --color-accent-wash: #24382a;
+
+    --color-solid: #f2ead6;
+    --color-solid-hover: #fbf6ea;
+    --color-solid-ink: #15251c;
+
+    --color-graphite: #0e1a13;
+    --color-graphite-2: #15251c;
+    --color-graphite-rule: #2a4232;
+
+    --mark-face: #b2c27c;
+    --mark-eye: #15251c;
+    --mark-word: #f2ead6;
+    --mark-word-accent: #b2c27c;
+
+    --shadow: 0 1px 0 rgb(0 0 0 / 0.2), 0 24px 48px -28px rgb(0 0 0 / 0.7);
+  }
 }
