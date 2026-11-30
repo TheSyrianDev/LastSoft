@@ -44,31 +44,22 @@
 
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // The mark in the hero looks toward the pointer and blinks now and then.
-  const bot = document.querySelector("[data-bot]");
-  if (bot && !still) {
-    const look = bot.querySelector("[data-look]");
-    const eyes = bot.querySelector("[data-eyes]");
+  // The 3D mark in the hero leans a little toward the pointer.
+  const mark = document.querySelector("[data-mark]");
+  if (mark && !still) {
     let frame = 0;
     window.addEventListener("pointermove", (e) => {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        const r = bot.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width * 0.42);
-        const dy = e.clientY - (r.top + r.height * 0.56);
-        const d = Math.hypot(dx, dy) || 1;
-        const reach = Math.min(1, d / 400);
-        look.style.transform = `translate(${(dx / d) * 4 * reach}px, ${(dy / d) * 3.2 * reach}px)`;
+        const r = mark.getBoundingClientRect();
+        const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / innerWidth));
+        const dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / innerHeight));
+        mark.style.setProperty("--tx", `${(dx * 14).toFixed(1)}px`);
+        mark.style.setProperty("--ty", `${(dy * 10).toFixed(1)}px`);
+        mark.style.setProperty("--rz", `${(dx * 4).toFixed(2)}deg`);
       });
     }, { passive: true });
-    const blink = () => {
-      eyes.classList.remove("is-blink");
-      void eyes.getBBox();
-      eyes.classList.add("is-blink");
-      setTimeout(blink, 2600 + Math.random() * 3800);
-    };
-    setTimeout(blink, 1800);
   }
 
   // Department steps: while the list is on screen, light each step in turn.

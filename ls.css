@@ -335,3 +335,10 @@ a:active { color: var(--color-accent-press); }
 @media (max-width: 560px) {
   .cmd code { white-space: normal; overflow-wrap: anywhere; }
 }
+
+/* ---------- kumquat button (used on dark bands) ---------- */
+.btn-spark { background: var(--grove-kumquat); color: var(--grove-green); }
+.btn-spark:hover { background: #ff8238; color: var(--grove-green); }
+.btn-spark:active { background: #e85e0a; color: var(--grove-green); }
+.btn-ghost { border-color: #43604c; color: var(--grove-cream); }
+.btn-ghost:hover { border-color: var(--grove-lichen); color: var(--grove-cream); }
