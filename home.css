@@ -200,8 +200,8 @@ main > .facts-wrap { padding-block: 0 var(--space-2xl); }
 .cell-shot { border-radius: var(--radius-lg) 0 0 var(--radius-lg); overflow: hidden; border: 1px solid var(--color-rule-strong); border-right: 0; background: var(--grove-green); }
 .cell-shot img { width: 100%; height: auto; }
 
-.cell-ask { grid-column: span 2; background: var(--color-accent-wash); }
-.cell-bot { width: 3.25rem; height: 3.25rem; margin-bottom: var(--space-2xs); }
+.cell-ask { grid-column: span 2; background: radial-gradient(90% 90% at 100% 0%, color-mix(in srgb, var(--grove-lichen) 34%, transparent), transparent 70%), var(--color-paper-2, var(--color-paper)); }
+.cell-bot { width: 4.5rem; height: 4.5rem; margin-bottom: var(--space-2xs); }
 .tiers { list-style: none; margin: var(--space-2xs) 0; padding: 0; display: grid; gap: var(--space-2xs); font-size: var(--text-sm); color: var(--color-ink-3); }
 .tiers li { display: flex; align-items: center; gap: var(--space-xs); }
 .tier { display: inline-block; min-width: 8.25rem; padding: 3px var(--space-xs); border-radius: var(--radius-sm); font-weight: 600; color: var(--grove-green); }
@@ -319,3 +319,39 @@ main > .facts-wrap { padding-block: 0 var(--space-2xl); }
   .hero-mark img, .run h3::before { transition: none; }
   .js .zone[data-reveal] { opacity: 1; transform: none; transition: none; }
 }
+
+/* ---------- team diorama ---------- */
+.studio { background: radial-gradient(70% 60% at 50% 45%, #2c4a34 0%, #15251c 60%, #0f1c14 100%); color: var(--grove-cream); padding-block: var(--space-3xl) var(--space-2xl); }
+.studio h2 { color: var(--grove-cream); }
+.studio-head { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: var(--space-xl); align-items: end; margin-bottom: var(--space-xl); }
+.studio-head p { color: color-mix(in srgb, var(--grove-cream) 78%, transparent); max-width: 52ch; font-size: var(--text-md); }
+.diorama { margin: 0; }
+.dio-stage { position: relative; aspect-ratio: 2400 / 1150; }
+.dio-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dio-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dio-lines polyline { fill: none; stroke: var(--grove-kumquat); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.dio-lines circle { fill: var(--grove-kumquat); }
+.dio-labels { list-style: none; margin: 0; padding: 0; }
+.dio-labels li { position: absolute; left: var(--x); top: var(--y); width: 21%; transform: translateY(-100%); font-size: var(--text-sm); line-height: 1.45; color: color-mix(in srgb, var(--grove-cream) 80%, transparent); }
+.dio-labels b { display: block; font-family: var(--font-mono); font-weight: 500; font-size: var(--text-xs); color: var(--grove-kumquat); border-bottom: 1px solid var(--grove-kumquat); padding-bottom: 2px; margin-bottom: 4px; }
+.dio-labels b { border-bottom-color: var(--grove-kumquat) !important; }
+.dio-labels li.r b { text-align: right; } .dio-labels li.r { text-align: right; }
+.dio-labels code { font-family: var(--font-mono); color: var(--grove-cream); }
+.roles { list-style: none; margin: var(--space-xl) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-md); }
+.roles li { display: grid; align-content: start; gap: 2px; justify-items: start; font-size: var(--text-sm); color: color-mix(in srgb, var(--grove-cream) 72%, transparent); }
+.roles img { width: 72px; height: 72px; margin-bottom: var(--space-2xs); }
+.roles b { color: var(--grove-cream); font-weight: 600; }
+@media (max-width: 860px) {
+  .studio-head { grid-template-columns: minmax(0, 1fr); }
+  .dio-lines { display: none; }
+  .dio-stage { aspect-ratio: auto; display: grid; overflow: hidden; }
+  .dio-stage > img { position: static; height: auto; width: 170%; max-width: none; margin-left: -35%; margin-block: -6% -8%; }
+  .dio-labels { position: static; display: grid; gap: var(--space-sm); margin-top: var(--space-md); }
+  .dio-labels li, .dio-labels li.r { position: static; width: auto; transform: none; text-align: left; }
+  .dio-labels li.r b { text-align: left; }
+  .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* soft cream-to-lichen washes on light sections */
+.team.wrap, .parts-sect.wrap { position: relative; }
+.setup.wrap { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--grove-lichen) 14%, transparent)); }

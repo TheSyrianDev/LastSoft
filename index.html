@@ -102,6 +102,45 @@
     </dl>
   </section>
 
+  <!-- the team diorama, labelled like a teardown poster -->
+  <section class="studio" id="studio" aria-labelledby="studio-title">
+    <div class="wrap">
+      <div class="studio-head">
+        <h2 id="studio-title">A team on a desk.</h2>
+        <p>A lead, workers that each hold one tool, and notes you can read. A department is a Markdown file with a lead and members, nested up to four levels, with 1 to 16 workers at once.</p>
+      </div>
+      <figure class="diorama">
+        <div class="dio-stage">
+          <img src="assets/brand/team-dark.webp" width="2400" height="1150" alt="A lead ball hands step cards to four worker balls holding a magnifier, a pen, a terminal and a brush, next to Markdown memory pages and a terminal screen.">
+          <svg class="dio-lines" viewBox="0 0 2400 1150" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="624,300 1158,339"/>
+            <polyline points="624,470 715,417"/>
+            <polyline points="624,640 1032,581"/>
+            <polyline points="624,850 802,624"/>
+            <polyline points="1776,380 1633,439"/>
+            <polyline points="1776,760 1312,466"/>
+          <circle cx="1158" cy="339" r="7"/><circle cx="715" cy="417" r="7"/><circle cx="1032" cy="581" r="7"/><circle cx="802" cy="624" r="7"/><circle cx="1633" cy="439" r="7"/><circle cx="1312" cy="466" r="7"/></svg>
+          <ul class="dio-labels">
+            <li style="--x:2%;--y:26%"><b>Lead</b><span>Splits your goal into steps and hands them out.</span></li>
+            <li style="--x:2%;--y:41%"><b>Front ends</b><span>Desktop app, the <code>lai</code> terminal, a browser page, messaging.</span></li>
+            <li style="--x:2%;--y:56%"><b>Checked</b><span>Finished steps come back to the lead and get checked.</span></li>
+            <li style="--x:2%;--y:74%"><b>Workers</b><span>Each holds its role&rsquo;s tool: magnifier, pen, terminal, brush.</span></li>
+            <li class="r" style="--x:74%;--y:33%"><b>Memory</b><span>Plain Markdown pages you can read and edit.</span></li>
+            <li class="r" style="--x:74%;--y:66%"><b>Steps</b><span>One card per step. Independent ones run at once.</span></li>
+          </ul>
+        </div>
+      </figure>
+      <ul class="roles" aria-label="Starter roles">
+        <li><img src="assets/brand/worker-lead-dark.webp" alt="" width="96" height="96" loading="lazy"><b>Lead</b><span>Hands out steps, checks results.</span></li>
+        <li><img src="assets/brand/worker-planner-dark.webp" alt="" width="96" height="96" loading="lazy"><b>Planner</b><span>Breaks a goal into steps.</span></li>
+        <li><img src="assets/brand/worker-researcher-dark.webp" alt="" width="96" height="96" loading="lazy"><b>Researcher</b><span>Finds things out, with sources.</span></li>
+        <li><img src="assets/brand/worker-writer-dark.webp" alt="" width="96" height="96" loading="lazy"><b>Writer</b><span>Writes it up.</span></li>
+        <li><img src="assets/brand/worker-coder-dark.webp" alt="" width="96" height="96" loading="lazy"><b>Coder</b><span>Works in the terminal.</span></li>
+        <li><img src="assets/brand/worker-designer-dark.webp" alt="" width="96" height="96" loading="lazy"><b>Designer</b><span>Makes the images.</span></li>
+      </ul>
+    </div>
+  </section>
+
   <!-- what runs where: the one green band -->
   <section class="runs" id="runs" aria-labelledby="runs-title">
     <div class="wrap">
@@ -227,14 +266,7 @@ Every fact in the final answer must come from the researcher, with its source. D
       </article>
 
       <article class="cell cell-ask">
-        <svg class="cell-bot" viewBox="0 0 64 64" aria-hidden="true">
-          <rect class="bot-face" x="8" y="18" width="38" height="38" rx="15"/>
-          <g class="bot-eyes">
-            <rect x="17.8" y="29.4" width="7" height="12.6" rx="3.5"/>
-            <rect x="29.2" y="29.4" width="7" height="12.6" rx="3.5"/>
-          </g>
-          <circle class="bot-dot" cx="49" cy="15" r="6"/>
-        </svg>
+        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/mood-ask-dark.webp"><img class="cell-bot" src="assets/brand/mood-ask-light.webp" alt="" width="96" height="96" loading="lazy"></picture>
         <h3>It asks before it acts.</h3>
         <ul class="tiers">
           <li><span class="tier tier-free">Reads</span>free</li>
