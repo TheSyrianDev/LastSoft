@@ -3,79 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Download Last AI - LastSoft</title>
+<title>Download · Last AI</title>
 <meta name="description" content="Download Last AI for Linux, Windows or macOS. The Linux script detects your distribution, installs the matching package, and on Omarchy runs the desktop setup.">
-<meta name="theme-color" content="#0b120e">
+<meta name="theme-color" content="#f8f9fb">
 <link rel="icon" href="assets/lastai.png">
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&f[]=switzer@400,500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
-<script>
-  // Paint the theme before the first frame: replay the stored palette, or the
-  // attribute a pinned choice names. theme.js takes over from here.
-  (function () {
-    try {
-      var root = document.documentElement;
-      var choice = localStorage.getItem("lastai-site-theme") || "auto";
-      if (choice !== "auto") { root.dataset.theme = choice; return; }
-      var saved = localStorage.getItem("lastai-site-vars");
-      if (!saved) return;
-      var theme = JSON.parse(saved);
-      for (var name in theme.vars) root.style.setProperty(name, theme.vars[name]);
-      root.style.colorScheme = theme.mode || "dark";
-    } catch (e) {}
-  })();
-</script>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="themes.css">
-<script>document.documentElement.classList.add('motion')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="ls.css">
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
-<div class="bg-aurora" aria-hidden="true"></div>
-    <canvas id="fx" data-fx-mode="flow" aria-hidden="true"></canvas>
-<canvas id="fx-cursor" aria-hidden="true"></canvas>
-
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="masthead">
-  <a class="wordmark" href="./" aria-label="Last AI, home">
-      <svg viewBox="0 0 208 64" role="img" aria-label="Last AI">
-        <rect x="8" y="18" width="38" height="38" rx="15" fill="var(--accent)"/>
-        <g transform="translate(2.4 -2) rotate(-8 27 37)" fill="var(--on-accent)">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./" aria-label="Last AI, home">
+      <svg viewBox="0 0 208 64" aria-hidden="true">
+        <rect class="b-face" x="8" y="18" width="38" height="38" rx="15"/>
+        <g class="b-eyes" transform="translate(2.4 -2) rotate(-8 27 37)">
           <rect x="18.6" y="30.6" width="6" height="11" rx="3"/>
           <rect x="30.1" y="31.4" width="4.6" height="10.2" rx="2.3"/>
         </g>
-        <circle cx="49" cy="15" r="6" fill="var(--accent-2)"/>
-        <g transform="translate(70 12.57142857142857) scale(0.6785714285714286)">
-          <g fill="none" stroke="var(--ink)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle class="b-dot" cx="49" cy="15" r="6"/>
+        <g transform="translate(70 12.57) scale(0.6786)">
+          <g class="b-word">
             <path d="M6 8V64"/><circle cx="35" cy="47" r="15"/><path d="M50 32V64"/>
             <path d="M88 39C88 34 83 32 77 32C69 32 65 36 65 40C65 44 69 46 77 47C85 48 89 50 89 54C89 59 84 62 77 62C70 62 66 59 65 55"/>
             <path d="M110 16V51A13 13 0 0 0 123 64H126M101 32H125"/>
           </g>
-          <g fill="none" stroke="var(--accent)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+          <g class="b-word b-word-accent">
             <path d="M152 64L165.2 15A4 4 0 0 1 169.8 15L182 64M159 47H176"/><path d="M198 8V64"/>
           </g>
         </g>
       </svg>
-  </a>
-  <nav class="masthead-nav" aria-label="Sections">
-    <a href="./">Studio</a>
-    <a href="./#crew">The team</a>
-    <a href="downloads.html" aria-current="page">Download</a>
-    <a href="docs/">Docs</a>
-    <a href="https://github.com/TheSyrianDev/LastAI">Source</a>
-  </nav>
-  <button class="theme-btn" type="button" data-theme-open aria-haspopup="dialog" aria-label="Theme">
-    <span class="theme-btn-swatch" data-theme-swatch aria-hidden="true"></span>
-    <span data-theme-label>Theme</span>
-  </button>
+    </a>
+    <nav class="top-nav" id="top-nav" aria-label="Site">
+      <a href="./#how">How it works</a>
+      <a href="./#parts">Parts</a>
+      <a href="docs/">Docs</a>
+      <a href="https://github.com/TheSyrianDev/LastAI">Source</a>
+    </nav>
+    <div class="top-end">
+      <a class="btn btn-solid btn-sm" href="downloads.html" aria-current="page">Download</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+    </div>
+  </div>
 </header>
 
 <main id="main">
 
-  <section class="download">
-    <h1 class="display">Download<br>Last AI.</h1>
+  <div class="wrap">
+    <header class="page-head">
+    <h1>Download Last AI</h1>
     <p class="lede">
       One alpha, built by CI from the tagged source. Everything is the same
       program; the packages differ in how it lands on your disk.
@@ -83,9 +65,10 @@
 
     <dl class="detect" id="detect">
       <div><dt>Your system</dt><dd id="detect-os">checking…</dd></div>
-      <div><dt>Latest</dt><dd id="detect-version">0.1.0-alpha.1</dd></div>
+      <div><dt>Latest</dt><dd id="detect-version">0.1.0-alpha.3</dd></div>
       <div><dt>Published</dt><dd id="detect-date">unknown</dd></div>
     </dl>
+    </header>
 
     <noscript>
       <p class="install-note">
@@ -110,7 +93,7 @@
         </p>
 
         <div class="dl-actions">
-          <a class="button" data-asset="appimage" href="https://github.com/TheSyrianDev/LastAI/releases">
+          <a class="btn btn-solid" data-asset="appimage" href="https://github.com/TheSyrianDev/LastAI/releases">
             Download the AppImage
           </a>
           <div class="cmd cmd-script" data-copy="curl -fsSL https://thesyriandev.github.io/LastSoft/install.sh | sh">
@@ -157,7 +140,7 @@
         </p>
 
         <div class="dl-actions">
-          <a class="button" data-asset="omarchy" href="https://github.com/TheSyrianDev/LastAI/releases">
+          <a class="btn btn-solid" data-asset="omarchy" href="https://github.com/TheSyrianDev/LastAI/releases">
             Download for Omarchy
           </a>
           <div class="cmd cmd-script" data-copy="curl -fsSL https://thesyriandev.github.io/LastSoft/install.sh | sh">
@@ -185,7 +168,7 @@
           are in the same folder.
         </p>
         <div class="dl-actions">
-          <a class="button" data-asset="zip" href="https://github.com/TheSyrianDev/LastAI/releases">
+          <a class="btn btn-solid" data-asset="zip" href="https://github.com/TheSyrianDev/LastAI/releases">
             Download for Windows
           </a>
         </div>
@@ -203,7 +186,7 @@
           nobody has used it day to day.
         </p>
         <div class="dl-actions">
-          <a class="button" data-asset="mac" href="https://github.com/TheSyrianDev/LastAI/releases">
+          <a class="btn btn-solid" data-asset="mac" href="https://github.com/TheSyrianDev/LastAI/releases">
             Download for macOS
           </a>
         </div>
@@ -212,7 +195,7 @@
     </div>
 
     <section class="dl-source" aria-labelledby="source-heading">
-      <h2 id="source-heading" class="section-head">Or build it</h2>
+      <h2 id="source-heading">Or build it</h2>
       <p class="install-note">
         A Rust toolchain and a few minutes. This builds the core, both terminal
         names and the desktop app into <code>target/release/</code>.
@@ -231,46 +214,22 @@
       Every build, ever: <a href="https://github.com/TheSyrianDev/LastAI/releases">the release page</a>.
     </p>
 
-  </section>
+  </div>
 
 </main>
-
 <footer class="foot">
-  <div class="foot-brand">
-      <svg viewBox="0 0 208 64" role="img" aria-label="Last AI">
-        <rect x="8" y="18" width="38" height="38" rx="15" fill="var(--accent)"/>
-        <g transform="translate(2.4 -2) rotate(-8 27 37)" fill="var(--on-accent)">
-          <rect x="18.6" y="30.6" width="6" height="11" rx="3"/>
-          <rect x="30.1" y="31.4" width="4.6" height="10.2" rx="2.3"/>
-        </g>
-        <circle cx="49" cy="15" r="6" fill="var(--accent-2)"/>
-        <g transform="translate(70 12.57142857142857) scale(0.6785714285714286)">
-          <g fill="none" stroke="var(--ink)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 8V64"/><circle cx="35" cy="47" r="15"/><path d="M50 32V64"/>
-            <path d="M88 39C88 34 83 32 77 32C69 32 65 36 65 40C65 44 69 46 77 47C85 48 89 50 89 54C89 59 84 62 77 62C70 62 66 59 65 55"/>
-            <path d="M110 16V51A13 13 0 0 0 123 64H126M101 32H125"/>
-          </g>
-          <g fill="none" stroke="var(--accent)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M152 64L165.2 15A4 4 0 0 1 169.8 15L182 64M159 47H176"/><path d="M198 8V64"/>
-          </g>
-        </g>
-      </svg>
-    <p>Written and maintained by <a href="https://github.com/TheSyrianDev">TheSyrianDev</a>.</p>
+  <div class="foot-in wrap">
+    <span>Last AI, by <a href="https://thesyriandev.github.io/">TheSyrianDev</a></span>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="downloads.html">Downloads</a>
+      <a href="docs/">Docs</a>
+      <a href="https://github.com/TheSyrianDev/LastAI">GitHub</a>
+      <a href="https://github.com/TheSyrianDev/LastAI/blob/main/LICENSE">PolyForm NC 1.0.0</a>
+    </nav>
   </div>
-  <nav class="foot-nav" aria-label="Projects and licence">
-    <a href="https://github.com/TheSyrianDev/LastAI">Last AI</a>
-    <a href="docs/">Documentation</a>
-    <a href="https://github.com/TheSyrianDev/LastEngine">LastEngine</a>
-    <a href="https://github.com/TheSyrianDev/Last-Model-Downloader">Model-Downloader</a>
-    <a href="https://github.com/TheSyrianDev/LastAI/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a>
-  </nav>
-  <p class="foot-note">Pre-release software. Expect rough edges.</p>
 </footer>
 
-<script src="vendor/motion.js"></script>
+<script src="ls.js" defer></script>
 <script type="module" src="downloads.js"></script>
-<script src="themes.js"></script>
-<script type="module" src="theme.js"></script>
-<script type="module" src="fx.js"></script>
 </body>
 </html>

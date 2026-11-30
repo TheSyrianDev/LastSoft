@@ -3,296 +3,290 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Last AI - the last AI studio you'll need</title>
-<meta name="description" content="Last AI is a local-first AI studio that works as a team: your assistant hands bigger goals to a department, whose lead splits them across workers and checks the result. Built from three parts: the LastHarness harness, the LastEngine inference engine and the Model-Downloader downloader. No account, no cloud.">
-<meta name="theme-color" content="#0b120e">
+<title>Last AI · a local-first AI studio</title>
+<meta name="description" content="Last AI is a local-first AI studio. Give it a goal and a department of workers plans it, runs it and checks it, on your machine.">
+<meta property="og:title" content="Last AI · a local-first AI studio">
+<meta property="og:description" content="A desktop app and a terminal client over a core you run yourself. Departments of workers, memory as Markdown, spend limits, no account.">
+<meta property="og:image" content="https://thesyriandev.github.io/LastSoft/assets/lastai.png">
+<meta name="theme-color" content="#f8f9fb">
 <link rel="icon" href="assets/lastai.png">
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&f[]=switzer@400,500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
-<script>
-  // Paint the theme before the first frame: replay the stored palette, or the
-  // attribute a pinned choice names. theme.js takes over from here.
-  (function () {
-    try {
-      var root = document.documentElement;
-      var choice = localStorage.getItem("lastai-site-theme") || "auto";
-      if (choice !== "auto") { root.dataset.theme = choice; return; }
-      var saved = localStorage.getItem("lastai-site-vars");
-      if (!saved) return;
-      var theme = JSON.parse(saved);
-      for (var name in theme.vars) root.style.setProperty(name, theme.vars[name]);
-      root.style.colorScheme = theme.mode || "dark";
-    } catch (e) {}
-  })();
-</script>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="themes.css">
-<script>
-  document.documentElement.classList.add('motion');
-  addEventListener('load', function () {
-    if (!window.__lastsoftMotion) document.documentElement.classList.remove('motion');
-  });
-</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="ls.css">
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
-<div class="bg-aurora" aria-hidden="true"></div>
-    <canvas id="fx" data-fx-mode="flow" aria-hidden="true"></canvas>
-<canvas id="fx-cursor" aria-hidden="true"></canvas>
-
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="masthead">
-  <a class="wordmark" href="./" aria-label="Last AI, home">
-      <svg viewBox="0 0 208 64" role="img" aria-label="Last AI">
-        <rect x="8" y="18" width="38" height="38" rx="15" fill="var(--accent)"/>
-        <g transform="translate(2.4 -2) rotate(-8 27 37)" fill="var(--on-accent)">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./" aria-label="Last AI, home">
+      <svg viewBox="0 0 208 64" aria-hidden="true">
+        <rect class="b-face" x="8" y="18" width="38" height="38" rx="15"/>
+        <g class="b-eyes" transform="translate(2.4 -2) rotate(-8 27 37)">
           <rect x="18.6" y="30.6" width="6" height="11" rx="3"/>
           <rect x="30.1" y="31.4" width="4.6" height="10.2" rx="2.3"/>
         </g>
-        <circle cx="49" cy="15" r="6" fill="var(--accent-2)"/>
-        <g transform="translate(70 12.57142857142857) scale(0.6785714285714286)">
-          <g fill="none" stroke="var(--ink)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle class="b-dot" cx="49" cy="15" r="6"/>
+        <g transform="translate(70 12.57) scale(0.6786)">
+          <g class="b-word">
             <path d="M6 8V64"/><circle cx="35" cy="47" r="15"/><path d="M50 32V64"/>
             <path d="M88 39C88 34 83 32 77 32C69 32 65 36 65 40C65 44 69 46 77 47C85 48 89 50 89 54C89 59 84 62 77 62C70 62 66 59 65 55"/>
             <path d="M110 16V51A13 13 0 0 0 123 64H126M101 32H125"/>
           </g>
-          <g fill="none" stroke="var(--accent)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+          <g class="b-word b-word-accent">
             <path d="M152 64L165.2 15A4 4 0 0 1 169.8 15L182 64M159 47H176"/><path d="M198 8V64"/>
           </g>
         </g>
       </svg>
-  </a>
-  <nav class="masthead-nav" aria-label="Sections">
-    <a href="./" aria-current="page">Studio</a>
-    <a href="./#crew">The team</a>
-    <a href="downloads.html">Download</a>
-    <a href="docs/">Docs</a>
-    <a href="https://github.com/TheSyrianDev/LastAI">Source</a>
-  </nav>
-  <button class="theme-btn" type="button" data-theme-open aria-haspopup="dialog" aria-label="Theme">
-    <span class="theme-btn-swatch" data-theme-swatch aria-hidden="true"></span>
-    <span data-theme-label>Theme</span>
-  </button>
+    </a>
+    <nav class="top-nav" id="top-nav" aria-label="Site">
+      <a href="#how">How it works</a>
+      <a href="#parts">Parts</a>
+      <a href="docs/">Docs</a>
+      <a href="https://github.com/TheSyrianDev/LastAI">Source</a>
+    </nav>
+    <div class="top-end">
+      <a class="btn btn-solid btn-sm" href="downloads.html">Download</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">Menu</button>
+    </div>
+  </div>
 </header>
 
 <main id="main">
 
-  <section class="hero">
-    <div class="hero-copy">
-      <h1 class="display" data-reveal>The last AI studio<br>you'll need.</h1>
-      <p class="lede" data-reveal>
-        A local-first AI studio that works as a team. Your assistant hands a
-        bigger goal to a department, whose lead splits it across workers, runs
-        what can run together and checks the result before you see it. The
-        conversation, the memory, the tools and the money stay on your machine.
-        Underneath: a harness, an inference engine and a model downloader, each
-        useful alone. No account, no cloud.
-      </p>
-      <div class="hero-actions" data-reveal>
-        <a class="button" href="downloads.html">Download for your system</a>
-        <a class="link-arrow" href="#crew">See the team work</a>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-head">
+      <h1 id="hero-title">The last AI studio you&rsquo;ll need.</h1>
+      <div class="hero-side">
+        <p class="lede">
+          Give the assistant a bigger goal and it hands it to a department.
+          A lead splits it into steps, gives them to workers, runs what can run
+          together and checks every result. The conversation, the memory, the
+          tools and the money stay on your machine.
+        </p>
+        <div class="actions">
+          <a class="btn btn-solid" href="downloads.html">Download the alpha</a>
+          <a class="btn btn-line" href="docs/">Read the docs</a>
+        </div>
       </div>
-      <dl class="spec" data-reveal>
-        <div><dt>Current</dt><dd>0.1.0-alpha.3</dd></div>
-        <div><dt>Licence</dt><dd>PolyForm NC 1.0.0</dd></div>
-        <div><dt>Runs on</dt><dd>Linux · Windows · macOS</dd></div>
-      </dl>
     </div>
 
-    <figure class="run" id="run">
-      <div class="run-frame">
-        <canvas id="run-canvas" aria-hidden="true"></canvas>
+    <figure class="flow" aria-labelledby="flow-title">
+      <figcaption class="flow-cap">
+        <span class="flow-title" id="flow-title">One goal through one department</span>
+        <span class="flow-legend" aria-hidden="true">
+          <span class="key key-solid">work handed on</span>
+          <span class="key key-dash">sent back for another pass</span>
+        </span>
+      </figcaption>
+
+      <div class="flow-grid">
+        <div class="node" data-reveal>
+          <span class="node-tag">You</span>
+          <p class="node-title">A goal</p>
+          <p class="node-body">Typed in the desktop app, the terminal, or a channel you switched on.</p>
+        </div>
+
+        <div class="wire" aria-hidden="true"></div>
+
+        <div class="node" data-reveal>
+          <span class="node-tag">Assistant</span>
+          <p class="node-title">Picks the department</p>
+          <p class="node-body">Small things it answers itself. Bigger goals go to the team that fits.</p>
+        </div>
+
+        <div class="wire" aria-hidden="true"></div>
+
+        <div class="node node-key" data-reveal>
+          <span class="node-tag">Lead</span>
+          <p class="node-title">Plans the steps</p>
+          <p class="node-body">You approve the plan, edit it, or let it run on its own.</p>
+        </div>
+
+        <div class="fan" aria-hidden="true">
+          <svg viewBox="0 0 48 300" preserveAspectRatio="none"><path d="M0 150 C24 150 24 50 48 50 M0 150 H48 M0 150 C24 150 24 250 48 250"/></svg>
+        </div>
+
+        <div class="workers" data-reveal>
+          <div class="worker"><span class="worker-model">model A</span><span>Step 1</span></div>
+          <div class="worker"><span class="worker-model">model A</span><span>Step 2</span></div>
+          <div class="worker"><span class="worker-model">model B</span><span>Step 3</span></div>
+          <p class="workers-note">Workers run side by side, up to a limit. Steps on one model are grouped so it loads once.</p>
+        </div>
+
+        <div class="fan fan-in" aria-hidden="true">
+          <svg viewBox="0 0 48 300" preserveAspectRatio="none"><path d="M0 50 C24 50 24 150 48 150 M0 150 H48 M0 250 C24 250 24 150 48 150"/></svg>
+        </div>
+
+        <div class="node node-key" data-reveal>
+          <span class="node-tag">Lead</span>
+          <p class="node-title">Checks each result</p>
+          <p class="node-body">Fixes it, retries it, moves it to another model, or does it itself. Reports to you at milestones.</p>
+        </div>
+
+        <div class="loop" aria-hidden="true"><span>retry · move to another model · hand to another worker</span></div>
       </div>
-      <figcaption>The team: a project manager, several departments, and the workers in each.</figcaption>
     </figure>
+
+    <dl class="facts">
+      <div><dt>Current</dt><dd>0.1.0-alpha.3</dd></div>
+      <div><dt>Runs on</dt><dd>Linux · Windows · macOS alpha</dd></div>
+      <div><dt>Licence</dt><dd>PolyForm Noncommercial 1.0.0</dd></div>
+      <div><dt>Account</dt><dd>None. No telemetry.</dd></div>
+    </dl>
   </section>
 
+  <section class="sect wrap" id="how" aria-labelledby="how-title">
+    <header class="sect-head">
+      <h2 id="how-title">How a department works</h2>
+      <p>A lead and its workers. The lead is the one agent that answers for the result.</p>
+    </header>
 
-  <section class="crew" id="crew" aria-labelledby="crew-heading">
-    <h2 id="crew-heading" class="section-head" data-reveal>One goal, a team that works it</h2>
-    <p class="section-lede" data-reveal>
-      You talk to the assistant. Bigger work it hands to a <strong>department</strong>:
-      a named group of workers with a lead. The lead splits the goal into steps,
-      gives each step to a worker, and checks what comes back. The rest of the
-      product (memory, tools, spend) sits around that loop, and everything
-      below runs on your own machine.
-    </p>
-
-    <ol class="crew-steps">
-      <li data-reveal>
+    <ol class="steps">
+      <li>
+        <span class="step-n">01</span>
         <h3>The lead plans</h3>
-        <p>The lead breaks the goal into steps, one per worker, with the files
-        and results each step needs. You approve the plan, edit it, or set the
-        autonomy so it goes ahead on its own and reports at milestones.</p>
+        <p>It breaks the goal into steps and shows you the plan. You approve it, change it, or set how much it may do without asking. It reports back at milestones, not after every line.</p>
       </li>
-      <li data-reveal>
-        <h3>Workers run together</h3>
-        <p>Steps that do not depend on each other run at the same time, up to a
-        limit you choose, each on its own model or a shared one. Steps on the
-        same model are grouped so nothing is loaded twice for nothing.</p>
+      <li>
+        <span class="step-n">02</span>
+        <h3>Workers run</h3>
+        <p>Steps that do not depend on each other run at the same time, up to a limit you set. Each worker can have its own model or share one, and steps on the same model are grouped.</p>
       </li>
-      <li data-reveal>
-        <h3>Results come back checked</h3>
-        <p>The lead reads each result against its step. Small misses it fixes in
-        place; a real failure is retried, moved to another model, done by the
-        lead itself, or handed to another worker. What is still unresolved
-        reaches you with everything that was tried.</p>
+      <li>
+        <span class="step-n">03</span>
+        <h3>The lead checks</h3>
+        <p>Every result is checked against its step. A weak one is fixed in place, retried, moved to another model, done by the lead, or handed to another worker.</p>
       </li>
     </ol>
 
-    <dl class="crew-more">
-      <div data-reveal>
-        <dt>Nested</dt>
-        <p>A department can hold sub-departments. A sub-department is a step that
-        runs its own plan with its own lead, and its failure comes back as a
-        failed step, so the same checks apply at every depth, and a stuck team
-        cannot loop or run up cost unnoticed.</p>
+    <div class="pair">
+      <article class="pair-item">
+        <h3>Departments inside departments</h3>
+        <p>
+          A step can be a whole sub-department with its own plan and lead.
+          When it fails, it comes back up as a failed step with the attempts
+          attached. Nothing loops quietly and nothing runs up a bill you did
+          not see.
+        </p>
+      </article>
+      <article class="pair-item">
+        <h3>A department is a Markdown file</h3>
+        <dl class="fields">
+          <div><dt>name</dt><dd>what it is called</dd></div>
+          <div><dt>lead</dt><dd>the worker that plans and checks</dd></div>
+          <div><dt>members</dt><dd>the workers it can hand steps to</dd></div>
+          <div><dt>instructions</dt><dd>how this team works</dd></div>
+        </dl>
+        <p>Workers are files too: a model, the tools they may use, a slice of memory. Put a folder of them in a plugin and someone else has the same team.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="band" id="parts" aria-labelledby="parts-title">
+    <div class="wrap">
+      <header class="sect-head">
+        <h2 id="parts-title">Four parts, one install</h2>
+        <p>Each part is its own repository with its own release. You can use the downloader and never hear of the studio.</p>
+      </header>
+
+      <ul class="parts">
+        <li class="part">
+          <div class="part-name"><h3>Last AI</h3><span class="part-cmd">lai · lastai</span></div>
+          <p>The studio. A desktop app and a terminal client over a core that runs on your machine.</p>
+          <span class="part-ver">0.1.0-alpha.3</span>
+          <a class="part-link" href="docs/lastai.html">Docs<span class="sr"> for Last AI</span></a>
+        </li>
+        <li class="part">
+          <div class="part-name"><h3>LastHarness</h3><span class="part-cmd">lh · lastharness</span></div>
+          <p>The turn loop underneath: prompt blocks, tool permissions, the team plan, the spend ledger.</p>
+          <span class="part-ver">own repo</span>
+          <a class="part-link" href="docs/harness.html">Docs<span class="sr"> for LastHarness</span></a>
+        </li>
+        <li class="part">
+          <div class="part-name"><h3>LastEngine</h3><span class="part-cmd">lastengine</span></div>
+          <p>Inference in Rust. One backend trait, a hardware probe, and a server that speaks the local dialect.</p>
+          <span class="part-ver">0.1.0 · in development</span>
+          <a class="part-link" href="docs/engine.html">Docs<span class="sr"> for LastEngine</span></a>
+        </li>
+        <li class="part">
+          <div class="part-name"><h3>Model-Downloader</h3><span class="part-cmd">mdl</span></div>
+          <p>Models and datasets from the Hugging Face Hub and ModelScope. Resumable, verified, queued.</p>
+          <span class="part-ver">v0.4.0-rc.1</span>
+          <a class="part-link" href="docs/model-downloader.html">Docs<span class="sr"> for Model-Downloader</span></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sect wrap" aria-labelledby="not-title">
+    <header class="sect-head">
+      <h2 id="not-title">Three things it will not do</h2>
+    </header>
+    <dl class="nots">
+      <div class="not">
+        <dt>Sign you in.</dt>
+        <dd>There is no account, no telemetry and no billing. Calls go to the model server you named and nowhere else.</dd>
       </div>
-      <div data-reveal>
-        <dt>Extended</dt>
-        <p>A department is a Markdown file: name, lead, members, instructions. A
-        worker is one too, with its model, tools and memory slice. Write them by
-        hand, edit them in the app, or share a folder of them as a plugin. Skills
-        and MCP servers add procedures and tools under the same permission rules.</p>
+      <div class="not">
+        <dt>Rewrite your prompt.</dt>
+        <dd>What it learns about you lands as separate blocks after the base prompt: rules, style, skills. Each one is versioned, and anything applied without asking is logged and can be undone.</dd>
+      </div>
+      <div class="not">
+        <dt>Keep your keys in a file.</dt>
+        <dd>API keys go to the system store: Secret Service, Keychain or Credential Manager. The config only holds a reference to them.</dd>
       </div>
     </dl>
   </section>
 
-  <section class="parts" aria-labelledby="parts-heading">
-    <h2 id="parts-heading" class="section-head" data-reveal>The studio, and the three parts under it</h2>
+  <section class="sect wrap source" aria-labelledby="src-title">
+    <header class="source-text">
+      <h2 id="src-title">Run it from source</h2>
+      <p>A Rust toolchain and a few minutes. Setup asks twelve questions; Enter takes the default for each.</p>
+      <p>Prefer a package? The <a href="downloads.html">downloads page</a> has an AppImage, deb, rpm, Arch and Omarchy builds, a Windows zip and an early macOS app.</p>
+    </header>
+    <div class="code" data-copy="git clone https://github.com/TheSyrianDev/LastAI
+cd LastAI &amp;&amp; cargo build --release
+target/release/lai setup
+target/release/lastaid
+target/release/lai">
+      <pre><code><span class="c-cmd">git clone</span> https://github.com/TheSyrianDev/LastAI
+<span class="c-cmd">cd</span> LastAI &amp;&amp; <span class="c-cmd">cargo build</span> --release
 
-    <ol class="part-list">
-      <li class="part" data-part="ai" data-reveal>
-        <span class="part-id">P-01</span>
-        <div class="part-body">
-          <h3><a href="https://github.com/TheSyrianDev/LastAI">Last AI</a></h3>
-          <p>
-            The studio. A desktop app and a terminal client (<code>lai</code>)
-            speaking to a small local core (<code>lastaid</code>) over localhost.
-            The core holds the team of departments and workers, the tools, memory
-            and learning. Any OpenAI-compatible server or local runtime will do.
-          </p>
-        </div>
-        <span class="part-meta">0.1.0-alpha.3</span>
-      </li>
-
-      <li class="part" data-part="lh" data-reveal>
-        <span class="part-id">P-02</span>
-        <div class="part-body">
-          <h3><a href="https://github.com/TheSyrianDev/LastHarness">LastHarness</a></h3>
-          <p>
-            The harness underneath: the core, the clients, memory as Markdown you
-            can read, tools behind permission rules, the provider layer, the spend
-            limits. Give it a model and a goal and it runs the turn loop. No
-            downloader, no inference engine.
-          </p>
-        </div>
-        <span class="part-meta">its own repo</span>
-      </li>
-
-      <li class="part" data-part="engine" data-reveal>
-        <span class="part-id">P-03</span>
-        <div class="part-body">
-          <h3><a href="https://github.com/TheSyrianDev/LastEngine">LastEngine</a></h3>
-          <p>
-            Inference of its own. One backend trait, several implementations
-            (CUDA, CPU, Vulkan, ROCm, Metal) chosen at startup by probing the
-            hardware, with layers split across CPU and GPU for small cards.
-          </p>
-        </div>
-        <span class="part-meta">0.1.0 · in development</span>
-      </li>
-
-      <li class="part" data-part="mdl" data-reveal>
-        <span class="part-id">P-04</span>
-        <div class="part-body">
-          <h3><a href="https://github.com/TheSyrianDev/Last-Model-Downloader">Model-Downloader</a></h3>
-          <p>
-            The model downloader. Models and datasets from the Hugging Face Hub
-            and ModelScope, plus an opt-in route over Pirate Face, with resumable
-            and verified transfers. It is just a downloader, and it works alone.
-          </p>
-        </div>
-        <span class="part-meta">v0.4.0-rc.1</span>
-      </li>
-    </ol>
+target/release/lai setup     <span class="c-note"># twelve questions</span>
+target/release/lastaid       <span class="c-note"># core on 127.0.0.1:7842</span>
+target/release/lai           <span class="c-note"># talk to it</span></code></pre>
+      <button class="copy" type="button">Copy</button>
+    </div>
   </section>
 
-  <section class="tenets" aria-labelledby="tenets-heading">
-    <h2 id="tenets-heading" class="section-head" data-reveal>Three things it will not do</h2>
-    <dl class="tenet-list">
-      <div data-reveal>
-        <dt>Sign you in</dt>
-        <dd>There is no account, no telemetry endpoint, no billing behind a key.
-          Model calls go to the server you named, with the key you gave.</dd>
-      </div>
-      <div data-reveal>
-        <dt>Rewrite your prompt</dt>
-        <dd>Learned rules, style and skills are separate blocks added after the
-          base prompt. Every version is kept, and anything applied without
-          asking is logged so you can undo it.</dd>
-      </div>
-      <div data-reveal>
-        <dt>Hold your keys in a file</dt>
-        <dd>Secrets live in the OS store: Secret Service, Keychain, Credential
-          Manager. The config holds a reference like <code>secret:openrouter</code>,
-          never the value.</dd>
-      </div>
-    </dl>
-  </section>
-
-  <section class="get" aria-labelledby="get-heading">
-    <h2 id="get-heading" class="section-head" data-reveal>Get it</h2>
-    <p class="get-copy" data-reveal>
-      Prebuilt for Linux, Windows and macOS, with a script for Linux that works
-      out which distribution you are on before it installs anything.
-    </p>
-    <div class="hero-actions" data-reveal>
-      <a class="button" href="downloads.html">Go to downloads</a>
-      <a class="link-arrow" href="https://github.com/TheSyrianDev/LastAI/releases">Every release</a>
+  <section class="close wrap" aria-labelledby="close-title">
+    <h2 id="close-title">Pre-release, and says so.</h2>
+    <p>Every README names its version and its gaps. Expect rough edges, and say so on the tracker when you hit one.</p>
+    <div class="actions">
+      <a class="btn btn-line" href="downloads.html">Get 0.1.0-alpha.3</a>
+      <a class="text-link" href="https://github.com/TheSyrianDev/LastAI/issues">Open an issue</a>
     </div>
   </section>
 
 </main>
 
 <footer class="foot">
-  <div class="foot-brand">
-      <svg viewBox="0 0 208 64" role="img" aria-label="Last AI">
-        <rect x="8" y="18" width="38" height="38" rx="15" fill="var(--accent)"/>
-        <g transform="translate(2.4 -2) rotate(-8 27 37)" fill="var(--on-accent)">
-          <rect x="18.6" y="30.6" width="6" height="11" rx="3"/>
-          <rect x="30.1" y="31.4" width="4.6" height="10.2" rx="2.3"/>
-        </g>
-        <circle cx="49" cy="15" r="6" fill="var(--accent-2)"/>
-        <g transform="translate(70 12.57142857142857) scale(0.6785714285714286)">
-          <g fill="none" stroke="var(--ink)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 8V64"/><circle cx="35" cy="47" r="15"/><path d="M50 32V64"/>
-            <path d="M88 39C88 34 83 32 77 32C69 32 65 36 65 40C65 44 69 46 77 47C85 48 89 50 89 54C89 59 84 62 77 62C70 62 66 59 65 55"/>
-            <path d="M110 16V51A13 13 0 0 0 123 64H126M101 32H125"/>
-          </g>
-          <g fill="none" stroke="var(--accent)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M152 64L165.2 15A4 4 0 0 1 169.8 15L182 64M159 47H176"/><path d="M198 8V64"/>
-          </g>
-        </g>
-      </svg>
-    <p>Written and maintained by <a href="https://thesyriandev.github.io/">TheSyrianDev</a>.</p>
+  <div class="foot-in wrap">
+    <span>Last AI, by <a href="https://thesyriandev.github.io/">TheSyrianDev</a></span>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="downloads.html">Downloads</a>
+      <a href="docs/">Docs</a>
+      <a href="https://github.com/TheSyrianDev/LastAI">GitHub</a>
+      <a href="https://github.com/TheSyrianDev/LastAI/blob/main/LICENSE">PolyForm NC 1.0.0</a>
+    </nav>
   </div>
-  <nav class="foot-nav" aria-label="Projects and licence">
-    <a href="https://github.com/TheSyrianDev/LastAI">Last AI</a>
-    <a href="docs/">Documentation</a>
-    <a href="https://github.com/TheSyrianDev/LastEngine">LastEngine</a>
-    <a href="https://github.com/TheSyrianDev/Last-Model-Downloader">Model-Downloader</a>
-    <a href="https://github.com/TheSyrianDev/LastAI/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a>
-  </nav>
-  <p class="foot-note">Pre-release software. Expect rough edges.</p>
 </footer>
 
-<script src="vendor/motion.js"></script>
-<script type="module" src="main.js"></script>
-<script src="themes.js"></script>
-<script type="module" src="theme.js"></script>
-<script type="module" src="fx.js"></script>
+<script src="ls.js" defer></script>
 </body>
 </html>

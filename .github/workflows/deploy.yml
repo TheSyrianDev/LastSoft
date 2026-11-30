@@ -1,5 +1,7 @@
 name: Deploy site
 
+# The site is plain HTML, CSS and JS now. No bundler, no build step: the same
+# files a browser loads are the ones in the repository.
 on:
   push:
     branches: [main]
@@ -17,21 +19,24 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: app
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 26
-          cache: npm
-          cache-dependency-path: app/package-lock.json
-      - run: npm install
-      - run: npm run build
+      - name: Collect the site
+        run: |
+          mkdir -p _site
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='.agents' \
+            --exclude='.claude' \
+            --exclude='.impeccable' \
+            --exclude='app' \
+            --exclude='_site' \
+            ./ _site/
+          # The React app under app/ is retired; it is not part of the deploy.
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: app/dist
+          path: _site
 
   deploy:
     needs: build
