@@ -100,3 +100,33 @@
     });
   });
 })();
+
+// Diorama leader lines: from each label's rule, along it, then to the object.
+// Dots are in the render's own pixels (2400 x 1150), so they hold at any width.
+(() => {
+  const stage = document.querySelector(".dio-stage");
+  if (!stage) return;
+  const svg = stage.querySelector(".dio-lines");
+  const NS = "http://www.w3.org/2000/svg";
+  const draw = () => {
+    svg.replaceChildren();
+    const box = stage.getBoundingClientRect();
+    if (!box.width || getComputedStyle(svg).display === "none") return;
+    const kx = 2400 / box.width, ky = 1150 / box.height;
+    stage.querySelectorAll(".dio-labels li[data-dot]").forEach((li) => {
+      const rule = li.querySelector("b").getBoundingClientRect();
+      const right = li.classList.contains("r");
+      const sx = ((right ? rule.left : rule.right) - box.left) * kx;
+      const sy = (rule.bottom - box.top) * ky;
+      const [dx, dy] = li.dataset.dot.split(",").map(Number);
+      const ex = Number(li.dataset.elbow);
+      const line = document.createElementNS(NS, "polyline");
+      line.setAttribute("points", `${sx},${sy} ${ex},${sy} ${dx},${dy}`);
+      const dot = document.createElementNS(NS, "circle");
+      dot.setAttribute("cx", dx); dot.setAttribute("cy", dy); dot.setAttribute("r", 7);
+      svg.append(line, dot);
+    });
+  };
+  new ResizeObserver(draw).observe(stage);
+  document.fonts?.ready.then(draw);
+})();

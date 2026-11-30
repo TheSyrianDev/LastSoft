@@ -283,7 +283,7 @@ main > .facts-wrap { padding-block: 0 var(--space-2xl); }
 @media (max-width: 900px) {
   .hero.wrap, .runs-head, .team.wrap, .setup.wrap { grid-template-columns: minmax(0, 1fr); }
   .hero.wrap { gap: var(--space-lg); padding-bottom: 7rem; }
-  .hero-mark { order: -1; width: min(70%, 18rem); justify-self: start; }
+  .hero-mark { order: -1; width: min(45%, 11rem); justify-self: start; }
   main > .shot { margin-top: -5rem; }
   .hero h1 { max-width: 13ch; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-md); }
@@ -354,4 +354,4 @@ main > .facts-wrap { padding-block: 0 var(--space-2xl); }
 
 /* soft cream-to-lichen washes on light sections */
 .team.wrap, .parts-sect.wrap { position: relative; }
-.setup.wrap { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--grove-lichen) 14%, transparent)); }
+.setup.wrap { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--grove-lichen) 14%, transparent) 50%, transparent); }
