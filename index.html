@@ -20,7 +20,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="preload" as="image" href="assets/shot-chat.webp">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="ls.css">
 <link rel="stylesheet" href="home.css">
@@ -85,13 +84,6 @@
     </div>
   </section>
 
-  <figure class="shot wrap">
-    <div class="shot-frame">
-      <img src="assets/shot-chat.webp" width="1600" height="860"
-           alt="The Last AI desktop app on a new chat. A message box with Chat, Agent and Project modes, the model picker set to Qwen3, and the line: Everything stays on this computer.">
-    </div>
-    <figcaption>The desktop app in 0.1.0-alpha.3, wearing the Glass look.</figcaption>
-  </figure>
 
   <section class="facts-wrap wrap" aria-label="At a glance">
     <dl class="facts">
@@ -252,9 +244,15 @@ Every fact in the final answer must come from the researcher, with its source. D
           <h3>Find a model that fits.</h3>
           <p>Search Hugging Face for GGUF models, sorted by how they fit this machine’s memory. Download one, press Run, and it is registered with llama-swap.</p>
         </div>
-        <div class="cell-shot">
-          <img src="assets/shot-models.webp" width="1346" height="698" loading="lazy"
-               alt="Settings, Models and keys: a local provider at 127.0.0.1:9292 with 67 models, a default model picker, and a Hugging Face search box.">
+        <div class="cell-mock" aria-hidden="true">
+          <div class="mock-bar"><span>Search models</span><b>qwen3</b></div>
+          <div class="mock-group">Fits in memory</div>
+          <div class="mock-row"><span>Qwen3-4B</span><i>Q4_K_M · 2.5 GB</i><em class="fit go">Run</em></div>
+          <div class="mock-row"><span>Qwen3-8B</span><i>Q4_K_M · 5.0 GB</i><em class="fit">Download</em></div>
+          <div class="mock-group">Tight</div>
+          <div class="mock-row"><span>Qwen3-14B</span><i>Q4_K_M · 9.0 GB</i><em class="tight">Download</em></div>
+          <div class="mock-group">Too big</div>
+          <div class="mock-row is-off"><span>Qwen3-32B</span><i>Q4_K_M · 19.8 GB</i><em>—</em></div>
         </div>
       </article>
 
