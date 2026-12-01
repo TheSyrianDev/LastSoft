@@ -108,8 +108,42 @@
 }
 
 /* Dark: racing green becomes the field, cream the ink, lichen the text accent. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-paper: #15251c;
+    --color-paper-2: #1b2f23;
+    --color-paper-3: #22392b;
+    --color-raised: #1a2d22;
+    --color-rule: #2c4434;
+    --color-rule-strong: #43604c;
+    --color-ink: #f2ead6;
+    --color-ink-2: #d4ccb6;
+    --color-ink-3: #a9a891;
+
+    --color-accent: #b2c27c;
+    --color-accent-hover: #c9d79a;
+    --color-accent-press: #f2ead6;
+    --color-accent-ink: #15251c;
+    --color-accent-wash: #24382a;
+
+    --color-solid: #f2ead6;
+    --color-solid-hover: #fbf6ea;
+    --color-solid-ink: #15251c;
+
+    --color-graphite: #0e1a13;
+    --color-graphite-2: #15251c;
+    --color-graphite-rule: #2a4232;
+
+    --mark-face: #b2c27c;
+    --mark-eye: #15251c;
+    --mark-word: #f2ead6;
+    --mark-word-accent: #b2c27c;
+
+    --shadow: 0 1px 0 rgb(0 0 0 / 0.2), 0 24px 48px -28px rgb(0 0 0 / 0.7);
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --color-paper: #15251c;
     --color-paper-2: #1b2f23;
     --color-paper-3: #22392b;

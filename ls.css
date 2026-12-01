@@ -342,3 +342,17 @@ a:active { color: var(--color-accent-press); }
 .btn-spark:active { background: #e85e0a; color: var(--grove-green); }
 .btn-ghost { border-color: #43604c; color: var(--grove-cream); }
 .btn-ghost:hover { border-color: var(--grove-lichen); color: var(--grove-cream); }
+
+/* theme switch: follows the system until pressed, then remembers */
+.theme-btn {
+  display: inline-grid; place-items: center;
+  width: 2.25rem; height: 2.25rem; padding: 0;
+  border: var(--rule-strong); border-radius: var(--radius-md);
+  background: var(--color-paper); color: var(--color-ink);
+  cursor: pointer;
+}
+.theme-btn:hover { background: var(--color-paper-2); }
+.theme-btn:active { background: var(--color-paper-3); }
+.theme-btn svg { transition: transform var(--dur-mid) var(--ease-out); }
+:root[data-theme="dark"] .theme-btn svg { transform: rotate(180deg); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme-btn svg { transform: rotate(180deg); } }

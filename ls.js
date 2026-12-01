@@ -49,7 +49,7 @@
   if (mark && !still) {
     let frame = 0;
     window.addEventListener("pointermove", (e) => {
-      if (frame) return;
+      if (frame || mark.dataset.live !== undefined) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
         const r = mark.getBoundingClientRect();
@@ -129,4 +129,65 @@
   };
   new ResizeObserver(draw).observe(stage);
   document.fonts?.ready.then(draw);
+})();
+
+// Theme switch. The page follows the system until the button is pressed;
+// then the choice is kept. <picture> sources and theme-color follow it too.
+(() => {
+  const root = document.documentElement;
+  const sys = matchMedia("(prefers-color-scheme: dark)");
+  const sources = [...document.querySelectorAll('source[media*="prefers-color-scheme"], meta[name="theme-color"][media]')];
+  sources.forEach((el) => (el.dataset.media = el.getAttribute("media")));
+  const current = () => root.dataset.theme || (sys.matches ? "dark" : "light");
+  const sync = () => {
+    const forced = root.dataset.theme;
+    sources.forEach((el) => {
+      const wantsDark = el.dataset.media.includes("dark");
+      el.setAttribute("media", !forced ? el.dataset.media : (forced === "dark") === wantsDark ? "all" : "not all");
+    });
+    document.querySelectorAll("[data-theme-toggle]").forEach((b) =>
+      b.setAttribute("aria-label", current() === "dark" ? "Switch to light theme" : "Switch to dark theme"));
+    document.dispatchEvent(new CustomEvent("themechange", { detail: current() }));
+  };
+  document.querySelectorAll("[data-theme-toggle]").forEach((b) =>
+    b.addEventListener("click", () => {
+      root.dataset.theme = current() === "dark" ? "light" : "dark";
+      try { localStorage.setItem("lastai-theme", root.dataset.theme); } catch {}
+      sync();
+    }));
+  sys.addEventListener("change", sync);
+  sync();
+})();
+
+// The mark in the header follows the pointer with its eyes, like the big one.
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const marks = [...document.querySelectorAll(".brand svg")].map((svg) => ({
+    svg, eyes: svg.querySelector(".b-eyes"), face: svg.querySelector(".b-face"),
+  })).filter((m) => m.eyes && m.face);
+  if (!marks.length) return;
+  let frame = 0, idle = 0;
+  const look = (x, y) => {
+    for (const m of marks) {
+      const r = m.svg.getBoundingClientRect();
+      const fx = r.left + r.width * 0.42, fy = r.top + r.height * 0.58;
+      const dx = Math.max(-1, Math.min(1, (x - fx) / (innerWidth * 0.4)));
+      const dy = Math.max(-1, Math.min(1, (y - fy) / (innerHeight * 0.5)));
+      m.eyes.style.transform = `translate(${(dx * 4).toFixed(2)}px, ${(dy * 3.5).toFixed(2)}px) rotate(${(-dx * 6).toFixed(1)}deg)`;
+      m.face.style.transform = `translate(${(dx * 1.2).toFixed(2)}px, ${(dy * 0.8).toFixed(2)}px)`;
+    }
+  };
+  addEventListener("pointermove", (e) => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => { frame = 0; look(e.clientX, e.clientY); });
+    clearTimeout(idle);
+    // back to its resting glance toward the dot after a while
+    idle = setTimeout(() => marks.forEach((m) => { m.eyes.style.transform = m.face.style.transform = ""; }), 3000);
+  }, { passive: true });
+  marks.forEach((m) => {
+    for (const el of [m.eyes, m.face]) {
+      el.style.transformOrigin = "27px 37px";
+      el.style.transition = "transform 260ms cubic-bezier(.2,.8,.2,1)";
+    }
+  });
 })();

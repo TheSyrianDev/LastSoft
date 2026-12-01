@@ -160,8 +160,9 @@ main > .facts-wrap { padding-block: var(--space-2xl); }
 .y-rule { color: #6f8a68; }
 .y-key { color: var(--grove-lichen); }
 .y-str { color: #f0c49a; }
+:root[data-theme="dark"] :is(.file-bar, .file-body) { background: #0e1a13; }
 @media (prefers-color-scheme: dark) {
-  .file-bar, .file-body { background: #0e1a13; }
+  :root:not([data-theme="light"]) :is(.file-bar, .file-body) { background: #0e1a13; }
 }
 
 /* ---------- the rest of the studio ---------- */
@@ -356,3 +357,39 @@ main > .facts-wrap { padding-block: var(--space-2xl); }
 .mock-row em.tight { border-color: var(--grove-clay); color: #f1b79c; }
 .mock-row.is-off { opacity: 0.45; }
 @media (max-width: 560px) { .mock-row i { display: none; } }
+
+/* ---------- light theme: the hero turns cream, the mark wears forest ---------- */
+:root[data-theme="light"] main > .hero-band {
+  color: var(--grove-green);
+  background:
+    radial-gradient(46rem 32rem at 76% 46%, rgb(178 194 124 / 0.45) 0%, rgb(178 194 124 / 0) 70%),
+    radial-gradient(80rem 40rem at 50% 110%, rgb(95 125 72 / 0.16) 0%, rgb(95 125 72 / 0) 70%),
+    var(--grove-cream);
+}
+:root[data-theme="light"] .hero h1 { color: var(--grove-green); }
+:root[data-theme="light"] .hero h1 em { color: #e2560a; }
+:root[data-theme="light"] .hero-sub { color: #3c4a3f; }
+:root[data-theme="light"] .hero .btn-ghost { border-color: #9aa58a; color: var(--grove-green); }
+:root[data-theme="light"] .hero .btn-ghost:hover { border-color: var(--grove-green); }
+:root[data-theme="light"] .hero-mark::before { background: radial-gradient(closest-side, rgb(95 125 72 / 0.2), rgb(95 125 72 / 0)); }
+:root[data-theme="light"] .hero-mark img { filter: drop-shadow(0 26px 24px rgb(21 37 28 / 0.22)); }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) main > .hero-band {
+    color: var(--grove-green);
+    background:
+      radial-gradient(46rem 32rem at 76% 46%, rgb(178 194 124 / 0.45) 0%, rgb(178 194 124 / 0) 70%),
+      radial-gradient(80rem 40rem at 50% 110%, rgb(95 125 72 / 0.16) 0%, rgb(95 125 72 / 0) 70%),
+      var(--grove-cream);
+  }
+  :root:not([data-theme]) .hero h1 { color: var(--grove-green); }
+  :root:not([data-theme]) .hero h1 em { color: #e2560a; }
+  :root:not([data-theme]) .hero-sub { color: #3c4a3f; }
+  :root:not([data-theme]) .hero .btn-ghost { border-color: #9aa58a; color: var(--grove-green); }
+  :root:not([data-theme]) .hero .btn-ghost:hover { border-color: var(--grove-green); }
+  :root:not([data-theme]) .hero-mark::before { background: radial-gradient(closest-side, rgb(95 125 72 / 0.2), rgb(95 125 72 / 0)); }
+  :root:not([data-theme]) .hero-mark img { filter: drop-shadow(0 26px 24px rgb(21 37 28 / 0.22)); }
+}
+
+/* the live mark: a canvas over the still render, which hides once it draws */
+.hero-mark .mark-live { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-mark[data-live] img { visibility: hidden; }
