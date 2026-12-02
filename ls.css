@@ -195,7 +195,7 @@ a:active { color: var(--color-accent-press); }
 
 
 /* ---------- footer ---------- */
-.foot { border-top: var(--rule); font-size: var(--text-sm); color: var(--color-ink-3); }
+.foot { background: linear-gradient(90deg, transparent, var(--color-rule) 20%, var(--color-rule) 80%, transparent) top / 100% 1px no-repeat; font-size: var(--text-sm); color: var(--color-ink-3); }
 .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs) var(--space-lg); padding-block: var(--space-lg); }
 .foot a { color: var(--color-ink-2); text-decoration: none; white-space: nowrap; }
 .foot a:hover { color: var(--color-ink); text-decoration: underline; }
@@ -372,13 +372,19 @@ a:active { color: var(--color-accent-press); }
 :root[data-theme="dark"] .theme-btn svg { transform: rotate(180deg); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme-btn svg { transform: rotate(180deg); } }
 
-/* top bar: clear over the hero, frosted glass once the page scrolls.
-   It overlaps the first section by its own height, so the hero shows behind it. */
-.top { background: transparent; border-bottom-color: transparent; margin-bottom: calc(-3.75rem - 1px); transition: background-color 250ms ease, border-color 250ms ease, backdrop-filter 250ms ease; }
+/* top bar: clear at the top of the page; once it scrolls, a soft frosted veil that fades out below
+   (no hard edge, no rule). It overlaps the first section by its own height. */
+.top { background: transparent; border-bottom: 0; margin-bottom: calc(-3.75rem - 1px); }
+.top::before {
+  content: ""; position: absolute; inset: 0 0 -1.25rem; z-index: -1; pointer-events: none;
+  background: linear-gradient(color-mix(in srgb, var(--color-paper) 95%, transparent) 0%, color-mix(in srgb, var(--color-paper) 88%, transparent) 60%, transparent 100%);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent);
+  opacity: 0; transition: opacity 250ms ease;
+}
+:root[data-scrolled] .top::before { opacity: 1; }
 main#main, .doc-shell { padding-top: calc(3.75rem + 1px); }
 main#main > .hero-band:first-child { margin-top: calc(-3.75rem - 1px); padding-top: calc(3.75rem + 1px); }
-:root[data-scrolled] .top { background: color-mix(in srgb, var(--color-paper) 72%, transparent); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); border-bottom: var(--rule); }
-:root[data-theme="light"][data-scrolled] .top { background: color-mix(in srgb, var(--color-paper) 96%, transparent); }
 
 /* brand: the 3D render of the mark (PNG) beside the wordmark; each theme shows its own render */
 .brand-mark-light { display: none; }
@@ -389,10 +395,39 @@ main#main > .hero-band:first-child { margin-top: calc(-3.75rem - 1px); padding-t
   :root:not([data-theme]) .brand-mark-light { display: block; }
 }
 
-/* hero title: the logo lockup sits inline in the sentence */
-.h-logo { display: inline-flex; align-items: baseline; gap: 0.02em; margin-inline: 0.05em 0.04em; white-space: nowrap; font-family: "Quicksand", var(--font-body); font-weight: 700; letter-spacing: 0; vertical-align: baseline; }
-.h-logo .brand-mark { height: 0.96em; margin-bottom: -0.02em; margin-right: -0.06em; }
+/* hero title: the logo lockup sits inline in the sentence, with room either side of the head */
+.h-logo { display: inline-flex; align-items: baseline; gap: 0.18em; margin-inline: 0.08em 0.06em; white-space: nowrap; font-family: "Quicksand", var(--font-body); font-weight: 700; letter-spacing: 0; vertical-align: baseline; }
+.h-logo .brand-mark { height: 0.96em; margin-bottom: -0.02em; margin-inline: 0.1em 0; }
 .h-logo .h-word { word-spacing: -0.14em; letter-spacing: -0.01em; }
 .h-logo .h-word { color: var(--mark-word); }
 :root[data-theme="light"] .h-logo .h-word { color: var(--grove-green); }
 @media (prefers-color-scheme: light) { :root:not([data-theme]) .h-logo .h-word { color: var(--grove-green); } }
+
+/* ---------- the world: one continuous backdrop for every page ----------
+   Fixed behind everything. Colour moves slowly with scroll (--sp, 0..1, set by ls.js) and
+   the light drifts on its own. Sections sit straight on it; nothing cuts. */
+html { background: var(--color-paper); }
+body { background: transparent; }
+.world { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: var(--color-paper); --wa: 178 194 124; --wb: 255 106 16; --wc: 95 125 72; --ka: 0.2; --kb: 0.08; --kc: 0.2; }
+.world i { position: absolute; inset: -20%; display: block; will-change: transform, opacity; }
+/* top of the page: moss light high on the right, where the mascot is */
+.world .w-a { background: radial-gradient(48% 42% at 72% 24%, rgb(var(--wa) / var(--ka)), rgb(var(--wa) / calc(var(--ka) * 0.35)) 50%, rgb(var(--wa) / 0) 100%);
+  opacity: clamp(0, calc(1.15 - var(--sp, 0) * 2.4), 1); animation: world-a 38s ease-in-out infinite alternate; }
+/* middle: deeper moss low left, a breath of kumquat low right */
+.world .w-b { background:
+    radial-gradient(46% 40% at 18% 70%, rgb(var(--wc) / var(--kc)), rgb(var(--wc) / 0) 100%),
+    radial-gradient(34% 30% at 84% 82%, rgb(var(--wb) / var(--kb)), rgb(var(--wb) / 0) 100%);
+  opacity: clamp(0, calc(1 - (var(--sp, 0) - 0.48) * (var(--sp, 0) - 0.48) * 14), 1); animation: world-b 46s ease-in-out infinite alternate; }
+/* end of the page: the field settles darker (dark) or warmer (light) */
+.world .w-c { background: radial-gradient(70% 55% at 50% 100%, var(--world-end), transparent 100%), linear-gradient(transparent 20%, var(--world-end-soft));
+  opacity: clamp(0, calc((var(--sp, 0) - 0.4) * 1.8), 1); }
+:root { --world-end: rgb(8 16 11 / 0.55); --world-end-soft: rgb(8 16 11 / 0.2); }
+:root[data-theme="light"] { --world-end: rgb(255 106 16 / 0.1); --world-end-soft: rgb(178 194 124 / 0.14); }
+:root[data-theme="light"] .world { --wa: 95 125 72; --ka: 0.2; --kb: 0.14; --kc: 0.16; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) { --world-end: rgb(255 106 16 / 0.1); --world-end-soft: rgb(178 194 124 / 0.14); }
+  :root:not([data-theme]) .world { --wa: 95 125 72; --ka: 0.2; --kb: 0.14; --kc: 0.16; }
+}
+@keyframes world-a { from { transform: translate3d(-3%, -2%, 0); } to { transform: translate3d(4%, 5%, 0) scale(1.06); } }
+@keyframes world-b { from { transform: translate3d(3%, 2%, 0); } to { transform: translate3d(-4%, -4%, 0) scale(1.05); } }
+@media (prefers-reduced-motion: reduce) { .world i { animation: none; } }

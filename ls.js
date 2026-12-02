@@ -199,3 +199,14 @@
   const on = () => { const s = scrollY > 8; if (s !== ("scrolled" in r.dataset)) s ? (r.dataset.scrolled = "") : delete r.dataset.scrolled; };
   addEventListener("scroll", on, { passive: true }); on();
 })();
+
+/* the world backdrop: scroll progress 0..1 as --sp (colour changes slowly down the page) */
+(() => {
+  if (!document.querySelector(".world")) return;
+  const r = document.documentElement;
+  let q = 0;
+  const set = () => { q = 0; r.style.setProperty("--sp", Math.min(1, Math.max(0, scrollY / Math.max(1, r.scrollHeight - innerHeight))).toFixed(4)); };
+  addEventListener("scroll", () => { if (!q) q = requestAnimationFrame(set); }, { passive: true });
+  addEventListener("resize", set);
+  set();
+})();
