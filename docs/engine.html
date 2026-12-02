@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LastEngine · documentation</title>
 <meta name="description" content="LastEngine documented: a clean-room Rust inference engine with one backend trait, a hardware probe, an OpenAI-compatible chat server with stats, and benchmarks that decide what stays.">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/brand/logo-dark.png" type="image/png">
 <link rel="icon" href="../assets/lastai.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta property="og:title" content="LastEngine · documentation">
@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="../assets/fonts/quicksand-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../ls.css">
 <script>document.documentElement.classList.add("js");</script>
@@ -31,24 +32,9 @@
 <header class="top">
   <div class="top-in">
     <a class="brand" href="../" aria-label="Last AI, home">
-      <svg viewBox="0 0 208 64" aria-hidden="true">
-        <rect class="b-face" x="8" y="18" width="38" height="38" rx="15"/>
-        <g class="b-eyes" transform="translate(2.4 -2) rotate(-8 27 37)">
-          <rect x="18.6" y="30.6" width="6" height="11" rx="3"/>
-          <rect x="30.1" y="31.4" width="4.6" height="10.2" rx="2.3"/>
-        </g>
-        <circle class="b-dot" cx="49" cy="15" r="6"/>
-        <g transform="translate(70 12.57) scale(0.6786)">
-          <g class="b-word">
-            <path d="M6 8V64"/><circle cx="35" cy="47" r="15"/><path d="M50 32V64"/>
-            <path d="M88 39C88 34 83 32 77 32C69 32 65 36 65 40C65 44 69 46 77 47C85 48 89 50 89 54C89 59 84 62 77 62C70 62 66 59 65 55"/>
-            <path d="M110 16V51A13 13 0 0 0 123 64H126M101 32H125"/>
-          </g>
-          <g class="b-word b-word-accent">
-            <path d="M152 64L165.2 15A4 4 0 0 1 169.8 15L182 64M159 47H176"/><path d="M198 8V64"/>
-          </g>
-        </g>
-      </svg>
+      <img class="brand-mark brand-mark-dark" src="../assets/brand/logo-dark.png" alt="" width="256" height="255">
+      <img class="brand-mark brand-mark-light" src="../assets/brand/logo-light.png" alt="" width="256" height="255">
+      <span class="b-word">last <span class="b-word-accent">AI</span></span>
     </a>
     <nav class="top-nav" id="top-nav" aria-label="Site">
       <a href="../#runs">What runs where</a>

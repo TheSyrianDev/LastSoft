@@ -405,10 +405,10 @@ main > .facts-wrap { padding-block: var(--space-2xl); }
 
 /* hero: the page pins, the mark swells and drifts, the words lift away */
 :root.story-on .hero-band[data-story] { min-height: calc(100svh + 70vh); }
-:root.story-on .hero-band .hero.wrap { position: sticky; top: 0; min-height: 100svh; padding-block: calc(3.75rem + var(--space-lg)) var(--space-lg); }
+:root.story-on .hero-band .hero.wrap { position: sticky; top: 0; min-height: 100svh; padding-block: calc(3.75rem + var(--space-lg)); }
 :root.story-on .hero-copy { opacity: clamp(0, calc(1.3 - var(--p) * 1.9), 1); translate: 0 calc(var(--p) * -14vh); }
 :root.story-on .hero-mark { scale: calc(1 + var(--p) * 0.28); translate: calc(var(--p) * -10%) calc(var(--p) * 4vh); }
-:root.story-on .hero-band[data-story] { padding-top: 0; }
+:root.story-on main#main > .hero-band[data-story]:first-child { padding-top: 0; }
 :root.story-on .hero-band { --fade: clamp(0, calc((var(--p) - 0.55) * 2.2), 1); }
 :root.story-on .hero-mark::before { opacity: calc(1 - var(--p) * 0.6); }
 
