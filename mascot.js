@@ -576,7 +576,7 @@ function start() {
     // test hook, only with ?mascot-test in the URL
     window.__mascot = {
       sleepNow(at = 0) { toSleep(); t0 = now() - at; kick(); },
-      state: () => ({ state, phase, ball: [+geo.bx.toFixed(2), +geo.by.toFixed(2), +geo.br.toFixed(2)], lid: +sp.lid.x.toFixed(2), raf: !!raf, timer: !!timer }),
+      state: () => ({ state, phase, ball: [+geo.bx.toFixed(2), +geo.by.toFixed(2), +geo.br.toFixed(2)], lid: +sp.lid.x.toFixed(2), happy: +sp.happy.x.toFixed(2), raf: !!raf, timer: !!timer }),
     };
   }
 
