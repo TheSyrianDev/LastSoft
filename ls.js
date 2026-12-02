@@ -191,3 +191,10 @@
     }
   });
 })();
+
+/* the top bar is clear over the hero and frosts once the page scrolls */
+(() => {
+  const r = document.documentElement;
+  const on = () => { const s = scrollY > 8; if (s !== ("scrolled" in r.dataset)) s ? (r.dataset.scrolled = "") : delete r.dataset.scrolled; };
+  addEventListener("scroll", on, { passive: true }); on();
+})();
