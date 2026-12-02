@@ -393,3 +393,55 @@ main > .facts-wrap { padding-block: var(--space-2xl); }
 /* the live mark: a canvas over the still render, which hides once it draws */
 .hero-mark .mark-live { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hero-mark[data-live] img { visibility: hidden; }
+
+/* =====================================================================
+   Scroll story. Each [data-story] section owns --p, 0..1 as it scrolls.
+   Chrome/Safari: a view() scroll timeline writes it. Elsewhere story.js does.
+   Reduced motion: neither class is set, nothing below applies, the page is static.
+   ===================================================================== */
+@property --p { syntax: "<number>"; inherits: true; initial-value: 1; }
+@keyframes story-p { from { --p: 0; } to { --p: 1; } }
+@keyframes story-in { from { opacity: 0; translate: 0 2rem; } to { opacity: 1; translate: 0 0; } }
+
+/* hero: the page pins, the mark swells and drifts, the words lift away */
+:root.story-on .hero-band[data-story] { min-height: calc(100svh + 90vh); }
+:root.story-on .hero-band .hero.wrap { position: sticky; top: 0; min-height: 100svh; padding-block: calc(3.75rem + var(--space-lg)) var(--space-lg); }
+:root.story-on .hero-copy { opacity: clamp(0, calc(1.3 - var(--p) * 1.9), 1); translate: 0 calc(var(--p) * -14vh); }
+:root.story-on .hero-mark { scale: calc(1 + var(--p) * 0.28); translate: calc(var(--p) * -10%) calc(var(--p) * 4vh); }
+:root.story-on .hero-band { --fade: clamp(0, calc((var(--p) - 0.55) * 2.2), 1); }
+:root.story-on .hero-mark::before { opacity: calc(1 - var(--p) * 0.6); }
+
+/* studio: the diorama sits pinned; labels and their leader lines arrive one by one */
+@media (min-width: 861px) and (min-height: 620px) {
+  :root.story-on .studio[data-story] { min-height: calc(100svh + 130vh); padding-block: 0; }
+  :root.story-on .studio[data-story] > .wrap { position: sticky; top: 0; min-height: 100svh; display: grid; align-content: center; padding-block: calc(3.75rem + var(--space-sm)) var(--space-md); }
+  :root.story-on .studio-head { margin-bottom: var(--space-md); }
+  :root.story-on .dio-stage { width: min(100%, calc((100svh - 28rem) * 2400 / 1150)); margin-inline: auto; min-width: 30rem; }
+  :root.story-on .roles { margin-top: var(--space-md); }
+  :root.story-on .dio-stage > img { scale: calc(1.1 - var(--p) * 0.1); }
+  :root.story-on .dio-labels li { --k: 0; --t: clamp(0, calc((var(--p) - 0.1 - var(--k) * 0.11) * 6), 1); opacity: var(--t); translate: calc((1 - var(--t)) * 1rem) 0; }
+  :root.story-on .dio-labels li:nth-child(1) { --k: 0; } :root.story-on .dio-labels li:nth-child(2) { --k: 1; } :root.story-on .dio-labels li:nth-child(3) { --k: 2; }
+  :root.story-on .dio-labels li:nth-child(4) { --k: 3; } :root.story-on .dio-labels li:nth-child(5) { --k: 4; } :root.story-on .dio-labels li:nth-child(6) { --k: 5; }
+  :root.story-on .dio-lines polyline { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--tl, 0)); }
+  :root.story-on .dio-lines circle { opacity: var(--tl, 0); }
+  :root.story-on .dio-lines > :nth-child(-n+2) { --k: 0; } :root.story-on .dio-lines > :nth-child(n+3):nth-child(-n+4) { --k: 1; }
+  :root.story-on .dio-lines > :nth-child(n+5):nth-child(-n+6) { --k: 2; } :root.story-on .dio-lines > :nth-child(n+7):nth-child(-n+8) { --k: 3; }
+  :root.story-on .dio-lines > :nth-child(n+9):nth-child(-n+10) { --k: 4; } :root.story-on .dio-lines > :nth-child(n+11) { --k: 5; }
+  :root.story-on .dio-lines > * { --tl: clamp(0, calc((var(--p) - 0.16 - var(--k) * 0.11) * 6), 1); }
+  :root.story-on .roles li { opacity: clamp(0, calc((var(--p) - 0.78) * 6), 1); translate: 0 calc((1 - clamp(0, calc((var(--p) - 0.78) * 6), 1)) * 1rem); }
+}
+
+/* plain reveals */
+:root.story-on.js-story [data-rv] { opacity: 0; translate: 0 2rem; transition: opacity 700ms var(--ease-out), translate 700ms var(--ease-out); }
+:root.story-on.js-story [data-rv].in { opacity: 1; translate: 0 0; }
+
+@supports (animation-timeline: view()) {
+  :root.story-on:not(.js-story) [data-story] { animation: story-p linear both; animation-timeline: view(); animation-range: cover 100vh cover calc(100% - 100vh); }
+  :root.story-on:not(.js-story) [data-rv] { animation: story-in linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+}
+/* narrow or short screens: no pinning, the studio just plays as it enters */
+@media (max-width: 860px), (max-height: 619px) {
+  @supports (animation-timeline: view()) {
+    :root.story-on:not(.js-story) .studio[data-story] { animation: none; }
+  }
+}

@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="ls.css">
 <link rel="stylesheet" href="home.css">
-<script>document.documentElement.classList.add("js");</script>
+<script>document.documentElement.classList.add("js");(function(){var c=document.documentElement.classList;if(!matchMedia("(prefers-reduced-motion: reduce)").matches){c.add("story-on");if(!(window.CSS&&CSS.supports&&CSS.supports("animation-timeline: view()"))||/story=js/.test(location.search))c.add("js-story")}})();</script>
 </head>
 <body>
 
@@ -70,7 +70,7 @@
 <main id="main">
 
   <!-- hero: the claim, one sentence, two actions, the real app -->
-  <section class="hero-band" aria-labelledby="hero-title">
+  <section class="hero-band" data-story="hero" aria-labelledby="hero-title">
     <div class="hero wrap">
       <div class="hero-copy">
         <h1 id="hero-title">The <em>last</em> AI app you’ll&nbsp;need.</h1>
@@ -87,7 +87,7 @@
   </section>
 
 
-  <section class="facts-wrap wrap" aria-label="At a glance">
+  <section class="facts-wrap wrap" aria-label="At a glance" data-rv>
     <dl class="facts">
       <div><dt>Version</dt><dd>0.1.0-alpha.3, 16 Nov 2026</dd></div>
       <div><dt>Tested on</dt><dd>Linux and Windows. macOS is early alpha.</dd></div>
@@ -97,7 +97,7 @@
   </section>
 
   <!-- the team diorama, labelled like a teardown poster -->
-  <section class="studio" id="studio" aria-labelledby="studio-title">
+  <section class="studio" id="studio" data-story="studio" aria-labelledby="studio-title">
     <div class="wrap">
       <div class="studio-head">
         <h2 id="studio-title">A team on a desk.</h2>
@@ -238,10 +238,10 @@ Every fact in the final answer must come from the researcher, with its source. D
 
   <!-- the rest of the studio: six cells, each sized to what it carries -->
   <section class="inside wrap" id="inside" aria-labelledby="inside-title">
-    <h2 id="inside-title">The rest of the studio.</h2>
+    <h2 id="inside-title" data-rv>The rest of the studio.</h2>
 
     <div class="bento">
-      <article class="cell cell-models">
+      <article data-rv class="cell cell-models">
         <div class="cell-text">
           <h3>Find a model that fits.</h3>
           <p>Search Hugging Face for GGUF models, sorted by how they fit this machine’s memory. Download one, press Run, and it is registered with llama-swap.</p>
@@ -258,7 +258,7 @@ Every fact in the final answer must come from the researcher, with its source. D
         </div>
       </article>
 
-      <article class="cell cell-ask">
+      <article data-rv class="cell cell-ask">
         <picture><source media="(prefers-color-scheme: dark)" srcset="assets/brand/mood-ask-dark.webp"><img class="cell-bot" src="assets/brand/mood-ask-light.webp" alt="" width="96" height="96" loading="lazy"></picture>
         <h3>It asks before it acts.</h3>
         <ul class="tiers">
@@ -269,24 +269,24 @@ Every fact in the final answer must come from the researcher, with its source. D
         <p>One activity log records every decision.</p>
       </article>
 
-      <article class="cell cell-memory">
+      <article data-rv class="cell cell-memory">
         <h3>Memory you can open.</h3>
         <p>Notes are Markdown pages on your disk. Read them, fix them, or delete them in any editor.</p>
         <code class="chip">~/.local/share/lai/memory/</code>
       </article>
 
-      <article class="cell cell-learn">
+      <article data-rv class="cell cell-learn">
         <h3>Habits become rules you approve.</h3>
         <p>It suggests a rule from how you work. Nothing changes until you confirm, and every version can be rolled back.</p>
       </article>
 
-      <article class="cell cell-create">
+      <article data-rv class="cell cell-create">
         <h3>Images and video, made here.</h3>
         <p>Z-Image Turbo for pictures and Wan 2.2 for short clips, through ComfyUI on this machine.</p>
         <code class="chip">~/AI/Create/</code>
       </article>
 
-      <article class="cell cell-phone">
+      <article data-rv class="cell cell-phone">
         <h3>Reach it from your phone.</h3>
         <p>Link Telegram, Matrix, Signal or Slack. Each is off until you turn it on, and so far each is tested against mocks, not live accounts.</p>
       </article>
@@ -298,7 +298,7 @@ Every fact in the final answer must come from the researcher, with its source. D
     <h2 id="parts-title">Three parts that also work alone.</h2>
 
     <div class="part-list">
-      <article class="part">
+      <article data-rv class="part">
         <div class="part-id">
           <h3>LastEngine</h3>
           <span class="ver">v0.1.0</span>
@@ -321,7 +321,7 @@ Every fact in the final answer must come from the researcher, with its source. D
         </div>
       </article>
 
-      <article class="part">
+      <article data-rv class="part">
         <div class="part-id">
           <h3>LastHarness</h3>
           <span class="ver">no release yet</span>
@@ -336,7 +336,7 @@ Every fact in the final answer must come from the researcher, with its source. D
         </div>
       </article>
 
-      <article class="part">
+      <article data-rv class="part">
         <div class="part-id">
           <h3>Model-Downloader</h3>
           <span class="ver">v0.4.0-rc.1</span>
@@ -417,6 +417,7 @@ Every fact in the final answer must come from the researcher, with its source. D
   </div>
 </footer>
 
+<script src="story.js" defer></script>
 <script src="ls.js" defer></script>
 <script type="module" src="mascot.js"></script>
 </body>

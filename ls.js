@@ -121,6 +121,7 @@
       const [dx, dy] = li.dataset.dot.split(",").map(Number);
       const ex = Number(li.dataset.elbow);
       const line = document.createElementNS(NS, "polyline");
+      line.setAttribute("pathLength", "1");
       line.setAttribute("points", `${sx},${sy} ${ex},${sy} ${dx},${dy}`);
       const dot = document.createElementNS(NS, "circle");
       dot.setAttribute("cx", dx); dot.setAttribute("cy", dy); dot.setAttribute("r", 7);
