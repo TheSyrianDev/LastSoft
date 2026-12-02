@@ -34,21 +34,17 @@
       sizeMark = () => { w = slot.offsetWidth || w; fly.style.width = fly.style.height = `${w}px`; };
       new ResizeObserver(sizeMark).observe(slot);
       sizeMark();
-      frameMark = (sy, vh) => {
-        const q = clamp(sy / (vh * 0.5));
+      frameMark = (q) => {
         const e = ease(q);
         const from = slot.getBoundingClientRect(), L = logo();
         const lr = L ? L.getBoundingClientRect() : null;
         const toW = lr ? lr.width * ratio : from.width;
         const toX = lr ? lr.left + lr.width / 2 - toW / 2 : from.left, toY = lr ? lr.top + lr.height / 2 - toW / 2 : from.top;
-        /* sideways first, then up: it reaches the logo's column before it climbs into the bar,
-           so it never sweeps across the nav links */
-        const ex = ease(clamp(q / 0.55)), ey = ease(clamp((q - 0.25) / 0.75)), ek = ease(clamp(q * 1.8));
+        /* up first, then along the top edge, then it shrinks into the mark slot: the climb happens while
+           the headline fades, the glide happens above the page, and the word lands after it */
+        const ey = ease(clamp(q / 0.4)), ex = ease(clamp((q - 0.12) / 0.5)), ek = ease(clamp(q / 0.55));
         const k = (1 + (toW / w - 1) * ek);
-        /* it rides the page until it is level with the logo column, then climbs straight into the bar
-           from below, so it never crosses the wordmark or the nav links */
-        const top0 = from.top + sy, base = top0 - sy * (1 - ex);
-        const x = from.left + (toX - from.left) * ex, y = base + (toY - base) * ey;
+        const x = from.left + (toX - from.left) * ex, y = from.top + (toY - from.top) * ey;
         fly.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${k.toFixed(4)})`;
         const live = art.dataset.live !== undefined;
         root.style.setProperty("--dock", live ? "0" : clamp((e - 0.85) / 0.15).toFixed(3));
@@ -59,6 +55,47 @@
       root.classList.remove("has-fly");
     }
   }
+
+  /* the hero's "last AI" flies into the top bar's wordmark slot (wide screens only) */
+  const hword = document.querySelector(".hero .h-word");
+  const bword = document.querySelector(".top .b-word");
+  const wide = matchMedia("(min-width: 761px)");
+  let wfly = null, wordOn = false;
+  const textRect = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
+  if (fly && hword && bword && root.classList.contains("wf")) {
+    try {
+      wfly = document.createElement("div");
+      wfly.className = "fly-word";
+      wfly.setAttribute("aria-hidden", "true");
+      wfly.append(hword.cloneNode(true));
+      document.body.append(wfly);
+    } catch (err) { if (wfly) wfly.remove(); wfly = null; }
+  }
+  const setWord = () => {
+    const on = !!wfly && wide.matches;
+    root.classList.toggle("wf", on); root.classList.toggle("wf-live", on);
+    if (wfly) wfly.hidden = !on;
+    wordOn = on;
+    if (!on) for (const v of ["--bar", "--dockw", "--hf"]) root.style.removeProperty(v);
+  };
+  setWord();
+  wide.addEventListener("change", () => { setWord(); queue(); });
+  if (!wfly) root.classList.remove("wf", "wf-live");
+  const frameWord = (q) => {
+    const cs = getComputedStyle(hword);
+    wfly.style.fontSize = cs.fontSize;
+    wfly.style.color = cs.color;
+    const fr = textRect(hword), tr = textRect(bword);
+    const ew = ease(clamp((q - 0.3) / 0.7));
+    const sx = 1 + (tr.width / fr.width - 1) * ew, sy = 1 + (tr.height / fr.height - 1) * ew;
+    const x = fr.left + (tr.left - fr.left) * ew, y = fr.top + (tr.top - fr.top) * ew;
+    wfly.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+    root.style.setProperty("--dockw", clamp((q - 0.9) / 0.1).toFixed(3));
+    root.style.setProperty("--hf", clamp(q / 0.3).toFixed(3));
+    const bar = clamp((q - 0.9) / 0.1);
+    root.style.setProperty("--bar", ease(bar).toFixed(3));
+    root.classList.toggle("wf-bar", bar >= 0.5);
+  };
 
   /* studio labels: fallback driver for --p when the browser has no view() timelines */
   const studio = root.classList.contains("js-story") ? document.querySelector("[data-story]") : null;
@@ -77,7 +114,9 @@
   let queued = false;
   const frame = () => {
     queued = false;
-    try { if (fly) frameMark(scrollY, innerHeight); } catch (err) { /* keep the page usable */ }
+    const q = clamp(scrollY / (innerHeight * 0.45));
+    try { if (fly) frameMark(q); } catch (err) { /* keep the page usable */ }
+    try { if (wfly && wordOn) frameWord(q); } catch (err) { wfly.remove(); wfly = null; setWord(); }
     fallback(innerHeight);
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
@@ -85,5 +124,6 @@
   addEventListener("resize", queue);
   document.addEventListener("themechange", queue);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+  root.classList.contains("wf") && root.classList.add("wf-live");
   frame();
 })();

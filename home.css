@@ -428,3 +428,22 @@ main > .facts-wrap { padding-block: var(--space-2xl); }
   :root.flow-on:not(.js-story) .studio[data-story] { animation: story-p linear both; animation-timeline: view(); animation-range: entry 10% entry 85%; }
   :root.flow-on:not(.js-story) [data-rv] { animation: story-in linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
 }
+
+/* The logo assembles in the top bar. On wide screens the bar is empty at the top of the page: the mascot
+   flies in as the mark and the hero's "last AI" flies in as the wordmark; the veil, links and buttons fade
+   in once both have landed. html.wf is set in the page head (wide + motion allowed) and removed again by
+   story.js if anything fails; html.wf-live means the flight is running. Without them (no JS, reduced
+   motion, narrow phones, failure) the bar is a normal visible bar. Focus inside the bar shows it. */
+.wf .top-nav, .wf .top-end { opacity: var(--bar, 0); translate: 0 calc((1 - var(--bar, 0)) * -0.6rem); }
+.wf .top::before, .wf[data-scrolled] .top::before { opacity: var(--bar, 0); transition: none; }
+.wf .top-in { pointer-events: none; }
+.wf .top-in > *, .wf .top-end > * { pointer-events: none; }
+.wf-bar .top-in > *, .wf-bar .top-end > * { pointer-events: auto; }
+.wf .top:focus-within { --bar: 1; --dock: 1; --dockw: 1; }
+.wf .top:focus-within .top-in > *, .wf .top:focus-within .top-end > * { pointer-events: auto; }
+.wf-live .top .brand-mark { opacity: var(--dock, 0); }
+.wf-live .b-word { opacity: var(--dockw, 0); }
+.wf-live .h-word { visibility: hidden; }
+.wf-live .hero h1 { opacity: calc(1 - var(--hf, 0)); }
+.fly-word { position: fixed; left: 0; top: 0; z-index: 13; pointer-events: none; transform-origin: 0 0; white-space: nowrap; line-height: normal; font-family: "Quicksand", var(--font-body); font-weight: 700; opacity: calc(1 - var(--dockw, 0)); }
+.fly-word .h-word { visibility: visible; word-spacing: -0.14em; letter-spacing: -0.01em; }
