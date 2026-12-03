@@ -71,12 +71,27 @@
       document.body.append(wfly);
     } catch (err) { if (wfly) wfly.remove(); wfly = null; }
   }
+  /* The bar's links sit centred while the hero is in view and slide to their
+     own place as you scroll down (the portfolio's mechanism). The shift is
+     layout-only: offsetLeft ignores any transform a frame puts on the group. */
+  const navBar = document.querySelector(".top-in");
+  const navLinks = document.querySelector(".top-nav");
+  let navShift = 0;
+  const spaceNav = () => {
+    if (!navBar || !navLinks) return;
+    navShift = (navBar.clientWidth - navLinks.offsetWidth) / 2 - (navLinks.offsetLeft - navBar.offsetLeft);
+  };
+  spaceNav();
+  addEventListener("resize", spaceNav);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(spaceNav);
+
   const setWord = () => {
     const on = !!wfly && wide.matches;
     root.classList.toggle("wf", on); root.classList.toggle("wf-live", on);
     if (wfly) wfly.hidden = !on;
     wordOn = on;
-    if (!on) for (const v of ["--bar", "--dockw", "--hf", "--uc"]) root.style.removeProperty(v);
+    if (!on) for (const v of ["--bar", "--dockw", "--hf"]) root.style.removeProperty(v);
+    if (!on && navLinks) navLinks.style.transform = "";
   };
   setWord();
   wide.addEventListener("change", () => { setWord(); queue(); });
@@ -115,7 +130,14 @@
   const frame = () => {
     queued = false;
     const q = clamp(scrollY / (innerHeight * 0.45));
-    root.style.setProperty("--uc", q.toFixed(3));
+    if (navLinks) {
+      if (root.classList.contains("wf")) {
+        const e = q * q * q * (q * (q * 6 - 15) + 10);   // smootherstep
+        navLinks.style.transform = `translate3d(${(navShift * (1 - e)).toFixed(2)}px, 0, 0)`;
+      } else {
+        navLinks.style.transform = "";
+      }
+    }
     try { if (fly) frameMark(q); } catch (err) { /* keep the page usable */ }
     try { if (wfly && wordOn) frameWord(q); } catch (err) { wfly.remove(); wfly = null; setWord(); }
     fallback(innerHeight);

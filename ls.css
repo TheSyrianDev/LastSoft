@@ -137,23 +137,9 @@ a:active { color: var(--color-accent-press); }
 }
 .top[data-open]::before { opacity: 0; }
 
-/* Center the top bar at rest and slowly un-center it as you scroll down.
-   Driven by --uc (0 at top → 1 over ~45% scroll), scoped to .wf so narrow/
-   reduced-motion layouts keep their normal (un-centered) arrangement. */
-.wf .top .brand {
-  transform: translateX(calc((1 - var(--uc, 0)) * 18vw));
-}
-.wf .top .top-end {
-  transform: translateX(calc((var(--uc, 0) - 1) * 18vw));
-}
-.wf .top .top-nav {
-  transform: translateX(calc((1 - var(--uc, 0)) * 6vw));
-}
-.wf .top .brand,
-.wf .top .top-end,
-.wf .top .top-nav {
-  transition: none;
-}
+/* The bar's links sit centred while the hero is in view and slide to their
+   own place as you scroll (the portfolio's space()/land mechanism, in js). */
+.wf .top .top-nav { transition: none; }
 
 /* Keep the top bar visible at rest (portfolio-style), overriding the .wf
    hero-flight hide that sets --bar to 0 until the hero scrolls away. */
