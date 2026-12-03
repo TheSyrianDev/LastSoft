@@ -76,7 +76,7 @@
     root.classList.toggle("wf", on); root.classList.toggle("wf-live", on);
     if (wfly) wfly.hidden = !on;
     wordOn = on;
-    if (!on) for (const v of ["--bar", "--dockw", "--hf"]) root.style.removeProperty(v);
+    if (!on) for (const v of ["--bar", "--dockw", "--hf", "--uc"]) root.style.removeProperty(v);
   };
   setWord();
   wide.addEventListener("change", () => { setWord(); queue(); });
@@ -115,6 +115,7 @@
   const frame = () => {
     queued = false;
     const q = clamp(scrollY / (innerHeight * 0.45));
+    root.style.setProperty("--uc", q.toFixed(3));
     try { if (fly) frameMark(q); } catch (err) { /* keep the page usable */ }
     try { if (wfly && wordOn) frameWord(q); } catch (err) { wfly.remove(); wfly = null; setWord(); }
     fallback(innerHeight);

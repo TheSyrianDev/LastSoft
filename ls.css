@@ -82,6 +82,10 @@ a:active { color: var(--color-accent-press); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); }
 
 /* ---------- top bar ---------- */
+/* Portfolio-style top bar: transparent container with a ::before veil.
+   At rest (dark): subtle gradient veil so the bar reads over the hero.
+   At rest (light): softer gradient veil + text-shadow on nav links.
+   Scrolled: frosted blur veil. */
 .top {
   position: sticky; top: 0; z-index: 10;
   background: transparent;
@@ -90,19 +94,88 @@ a:active { color: var(--color-accent-press); }
   border-bottom: 1px solid transparent;
   margin-bottom: calc(-3.75rem - 1px);
   transition: background-color 250ms ease, border-color 250ms ease, backdrop-filter 250ms ease;
+  isolation: isolate;
+}
+.top::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -2.6rem;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 250ms ease;
+  background: linear-gradient(color-mix(in srgb, var(--color-paper) 55%, transparent), transparent);
+  -webkit-mask-image: linear-gradient(#000 35%, transparent);
+  mask-image: linear-gradient(#000 35%, transparent);
 }
 :root[data-scrolled] .top {
-  background: color-mix(in srgb, var(--color-paper) 70%, transparent);
-  backdrop-filter: blur(10px) saturate(1.2);
-  -webkit-backdrop-filter: blur(10px) saturate(1.2);
-  border-bottom-color: var(--color-rule);
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
 }
+:root[data-scrolled] .top::before {
+  opacity: 1;
+  background: linear-gradient(color-mix(in srgb, var(--color-paper) 82%, transparent), color-mix(in srgb, var(--color-paper) 46%, transparent) 55%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.25);
+  backdrop-filter: blur(12px) saturate(1.25);
+  -webkit-mask-image: linear-gradient(#000 40%, transparent);
+  mask-image: linear-gradient(#000 40%, transparent);
+}
+:root[data-theme="light"]:not([data-scrolled]) .top::before {
+  opacity: 1;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: linear-gradient(color-mix(in srgb, var(--color-paper) 60%, transparent), transparent);
+}
+.top-nav a { padding-inline: 0.15rem; }
+
 .top[data-open] {
   background: var(--color-paper);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
-/* readable nav links over the hero before scrolling */
+.top[data-open]::before { opacity: 0; }
+
+/* Center the top bar at rest and slowly un-center it as you scroll down.
+   Driven by --uc (0 at top → 1 over ~45% scroll), scoped to .wf so narrow/
+   reduced-motion layouts keep their normal (un-centered) arrangement. */
+.wf .top .brand {
+  transform: translateX(calc((1 - var(--uc, 0)) * 18vw));
+}
+.wf .top .top-end {
+  transform: translateX(calc((var(--uc, 0) - 1) * 18vw));
+}
+.wf .top .top-nav {
+  transform: translateX(calc((1 - var(--uc, 0)) * 6vw));
+}
+.wf .top .brand,
+.wf .top .top-end,
+.wf .top .top-nav {
+  transition: none;
+}
+
+/* Keep the top bar visible at rest (portfolio-style), overriding the .wf
+   hero-flight hide that sets --bar to 0 until the hero scrolls away. */
+.wf .top::before,
+.wf[data-scrolled] .top::before {
+  opacity: 1 !important;
+  transition: opacity 250ms ease;
+}
+.wf .top-nav,
+.wf .top-end {
+  opacity: 1 !important;
+  translate: none !important;
+}
+.wf .top-in {
+  pointer-events: auto !important;
+}
+.wf .top-in > *,
+.wf .top-end > * {
+  pointer-events: auto !important;
+}
+
+/* readable nav links over the hero before scrolling (light mode) */
 :root[data-theme="light"]:not([data-scrolled]) .top-nav a,
 :root[data-theme="light"]:not([data-scrolled]) .who {
   color: var(--color-ink);
