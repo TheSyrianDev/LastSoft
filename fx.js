@@ -490,7 +490,7 @@
           uTime: { value: 0 },
           uPointer: { value: new THREE.Vector2(0.5, 0.5) },
           uA: { value: new THREE.Color("#b2c27c") },
-          uB: { value: new THREE.Color("#e0a050") },
+          uB: { value: new THREE.Color("#ff6a10") },
           uC: { value: new THREE.Color("#93a563") },
         };
         scene.add(
@@ -506,7 +506,7 @@
 
         function applyTheme() {
           uniforms.uA.value.set(token("--accent", "#b2c27c"));
-          uniforms.uB.value.set(token("--accent-2", "#e0a050"));
+          uniforms.uB.value.set(token("--accent-2", "#ff6a10"));
           uniforms.uC.value.set(token("--leaf", "#93a563"));
         }
         applyTheme();

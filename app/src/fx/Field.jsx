@@ -45,7 +45,7 @@ export default function Field() {
     })();
 
     /* ------------------------------------------------------------ streaks */
-    const COUNT = 300;
+    const COUNT = 90;
     const rand = (a, b) => a + Math.random() * (b - a);
     const pos = new Float32Array(COUNT * 3);
     const prev = new Float32Array(COUNT * 3);
@@ -54,7 +54,7 @@ export default function Field() {
       pos[i * 3] = rand(-1, 1);
       pos[i * 3 + 1] = rand(-1, 1);
       pos[i * 3 + 2] = rand(-0.3, 0.3);
-      seeds[i] = rand(0.7, 1.8);
+      seeds[i] = rand(0.4, 1.1);
     }
     const linePos = new Float32Array(COUNT * 6);
     const lineCol = new Float32Array(COUNT * 6);
@@ -67,16 +67,17 @@ export default function Field() {
         new THREE.LineBasicMaterial({
           vertexColors: true,
           transparent: true,
-          opacity: 0.62,
+          opacity: 0.35,
           blending: THREE.AdditiveBlending,
           depthWrite: false,
         })
       )
     );
 
-    const field = (x, y, t) =>
-      Math.sin(x * 0.0035 + t * 0.06) * Math.cos(y * 0.0031 - t * 0.05) +
-      0.55 * Math.sin((x + y) * 0.0019 + t * 0.03);
+    /* Gentle curl field — no autonomous time-driven flow, so streaks only react to the pointer. Short, flowy lines that follow your cursor. */
+    const field = (x, y) =>
+      Math.sin(x * 0.0035) * Math.cos(y * 0.0031) +
+      0.55 * Math.sin((x + y) * 0.0019);
 
     /* --------------------------------------------------------------- orb */
     const orb = new THREE.Group();
@@ -192,7 +193,7 @@ export default function Field() {
         const ix = i * 3;
         const nx = pos[ix];
         const ny = pos[ix + 1];
-        const ang = field(nx, ny, t) * Math.PI;
+        const ang = field(nx, ny) * Math.PI;
         let vx = Math.cos(ang);
         let vy = Math.sin(ang);
         const dx = nx * halfW - px;
@@ -207,8 +208,8 @@ export default function Field() {
         prev[ix] = nx;
         prev[ix + 1] = ny;
         const sp = seeds[i];
-        let X = nx + vx * sp * 0.018;
-        let Y = ny + vy * sp * 0.018;
+        let X = nx + vx * sp * 0.009;
+        let Y = ny + vy * sp * 0.009;
         if (X < -1.06) X = 1.06;
         else if (X > 1.06) X = -1.06;
         if (Y < -1.06) Y = 1.06;
@@ -236,15 +237,8 @@ export default function Field() {
       geo.attributes.position.needsUpdate = true;
       geo.attributes.color.needsUpdate = true;
 
-      if (performance.now() - pointer.moved > 2600) {
-        target.set(
-          Math.sin(t * 0.55) * halfW * 0.42,
-          Math.cos(t * 0.8) * halfH * 0.4,
-          Math.sin(t * 0.4) * 2.5
-        );
-      } else {
-        target.set(pointer.tx * halfW, pointer.ty * halfH, Math.sin(t * 1.3) * 0.6);
-      }
+      /* Orb only follows the cursor — no autonomous wandering. */
+      target.set(pointer.tx * halfW, pointer.ty * halfH, Math.sin(t * 1.3) * 0.6);
       orb.position.lerp(target, 0.14);
 
       for (let i = TRAIL - 1; i > 0; i--) {

@@ -70,7 +70,7 @@ async function figure() {
   /* the theme's own three accents, used as gradient stops */
   const stops = [
     new THREE.Color(read("--accent", "#b2c27c")),
-    new THREE.Color(read("--accent-2", "#e0a050")),
+    new THREE.Color(read("--accent-2", "#ff6a10")),
     new THREE.Color(read("--leaf", "#93a563")),
   ];
   const ramp = (t, out) => {
@@ -207,7 +207,7 @@ async function figure() {
   const scratch = new THREE.Color();
   new MutationObserver(() => {
     stops[0].set(read("--accent", "#b2c27c"));
-    stops[1].set(read("--accent-2", "#e0a050"));
+    stops[1].set(read("--accent-2", "#ff6a10"));
     stops[2].set(read("--leaf", "#93a563"));
     for (let i = 0; i < ts.length; i++) {
       ramp(ts[i], cols[i]);

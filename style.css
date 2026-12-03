@@ -8,15 +8,16 @@
   --ink: #ece6d7;
   --muted: #a3b0a4;
   --accent: #b2c27c;
-  --accent-2: #e0a050;
+  --accent-2: #ff6a10;
+  --kumquat: #ff6a10;
   --leaf: #93a563;
   --selection: #b2c27c;
-  --hair: var(--hair);
-  --hair-strong: var(--hair-strong);
+  --hair: rgba(236, 230, 215, 0.12);
+  --hair-strong: rgba(236, 230, 215, 0.26);
   --tint: rgba(178, 194, 124, 0.06);
-  --glow: var(--glow);
-  --scroll: var(--scroll);
-  --scroll-hover: var(--scroll-hover);
+  --glow: rgba(178, 194, 124, 0.06);
+  --scroll: #2a352e;
+  --scroll-hover: #3a473d;
   --on-accent: #0b120e;
   color-scheme: dark;
 
@@ -29,13 +30,48 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* The other half of the brand: warm paper. theme.js flips data-theme between
+   light and dark; the named palettes in themes.css still win when a visitor
+   picks one from the docs picker. */
+html[data-theme="light"] {
+  --ground: #f2ead6;
+  --ground-2: #eae2cf;
+  --ground-3: #e0d6c1;
+  --ink: #15251c;
+  --muted: #5a685b;
+  --accent: #65792f;
+  --accent-2: #ff6a10;
+  --kumquat: #ff6a10;
+  --leaf: #6d7d3a;
+  --selection: #d9e2b4;
+  --hair: rgba(21, 37, 28, 0.14);
+  --hair-strong: rgba(21, 37, 28, 0.32);
+  --tint: rgba(101, 121, 47, 0.07);
+  --glow: rgba(101, 121, 47, 0.08);
+  --scroll: #cfc7b3;
+  --scroll-hover: #bdb49e;
+  --on-accent: #f2ead6;
+  color-scheme: light;
+}
+
 * { box-sizing: border-box; }
 
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   overflow-x: clip;
-  background: var(--ground);
+  /* The ground is a gradient on every page: lit at the top corner, settling
+     darker toward the foot, with the brand green washing over the light. */
+  background:
+    radial-gradient(120% 80% at 82% -14%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 58%),
+    radial-gradient(70% 50% at 8% 0%, color-mix(in srgb, var(--leaf) 8%, transparent), transparent 62%),
+    linear-gradient(
+      166deg,
+      color-mix(in srgb, var(--ground) 72%, var(--accent)) 0%,
+      var(--ground) 44%,
+      color-mix(in srgb, var(--ground) 84%, #000) 100%
+    );
+  background-attachment: fixed;
 }
 
 body {
@@ -512,7 +548,7 @@ main > section {
   font-family: var(--mono);
   font-size: 10.5px;
   letter-spacing: 0.1em;
-  color: var(--accent-2);
+  color: var(--accent);
   margin-bottom: 10px;
 }
 
@@ -612,7 +648,7 @@ main > section {
   transition: color 0.35s var(--ease);
 }
 
-.part[data-active="true"] .part-id { color: var(--accent-2); }
+.part[data-active="true"] .part-id { color: var(--accent); }
 
 .part h3 {
   font-family: var(--display);
@@ -948,7 +984,7 @@ main > section {
   font-size: 10px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent-2);
+  color: var(--accent);
   margin-right: 10px;
 }
 

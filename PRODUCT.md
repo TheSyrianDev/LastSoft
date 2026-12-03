@@ -71,7 +71,7 @@ it has to justify itself in seconds and must not be slow.
 - Licence: PolyForm Noncommercial 1.0.0.
 - No pricing, no customers, no benchmarks, no testimonials. None may be invented.
 - Brand assets that exist: the hand-drawn lockup (green `#b2c27c` accent, cream
-  `#f2ead6` ink on dark, `#15251c` ink on light, orange `#e0a050` dot), the app
+  `#f2ead6` ink on dark, `#15251c` ink on light, kumquat `#ff6a10` dot), the app
   icon, the six built-in themes.
 
 ## Brand Commitments
