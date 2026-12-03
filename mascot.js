@@ -19,6 +19,14 @@ import * as THREE from "./vendor/three.module.min.js";
 const host = document.querySelector("[data-mark]");
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Once he has flown into the top bar (the scroll story scales him down toward
+// the logo slot), the eyes stop following the pointer: the hero is where he
+// looks around, the top bar is just the mark.
+const docked = () => {
+  const w = host.getBoundingClientRect().width;
+  return w > 0 && w < host.offsetWidth * 0.6;
+};
+
 // Tunables: every timing and feel number lives here. Times are in seconds.
 const T = {
   SLEEP_AFTER: 12,          // no pointer, key or scroll for this long: he dozes off
@@ -246,6 +254,7 @@ function start() {
   const ballAway = () => Math.hypot(sp.ballX.x - SLOT[0], sp.ballY.x - SLOT[1]) > 0.45;
 
   const aim = (cx, cy) => {
+    if (docked()) { want.x = 0; want.y = 0; return; }
     const r = host.getBoundingClientRect();
     const mx = r.left + r.width * 0.42, my = r.top + r.height * 0.55;   // the face, not the dot
     want.x = clamp((cx - mx) / (innerWidth * 0.45), -1, 1);
@@ -323,6 +332,7 @@ function start() {
   // ---- input -----------------------------------------------------------------
   const onMove = (e) => {
     aim(e.clientX, e.clientY);
+    if (docked()) { ptr.in = false; hover = ""; setCursor(""); poke(); return; }
     const p = toScene(e.clientX, e.clientY);
     ptr.in = !!p && Math.abs(p.x) < VIEW && Math.abs(p.y) < VIEW;
     if (p) { ptr.x = p.x; ptr.y = p.y; }
@@ -348,7 +358,7 @@ function start() {
   for (const ev of ["keydown", "wheel", "scroll", "touchstart"]) addEventListener(ev, poke, { passive: true });
 
   canvas.addEventListener("pointerdown", (e) => {
-    if (e.button > 0) return;
+    if (e.button > 0 || docked()) return;
     const p = toScene(e.clientX, e.clientY);
     const ball = onBall(p), body = !ball && onHead(p);
     poke();
@@ -394,6 +404,7 @@ function start() {
   const E = new THREE.Euler(), q = new THREE.Quaternion(), pv = new THREE.Vector3();
 
   function update(t, dt) {
+    if (docked()) { want.x = 0; want.y = 0; }
     const asleep = state === "sleep", st = t - t0, pt = t - p0;
 
     if (state === "idle" && !press && t - lastAct > T.SLEEP_AFTER) toSleep();
