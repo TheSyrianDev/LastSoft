@@ -165,6 +165,8 @@
   document.addEventListener("themechange", refresh);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
   addEventListener("load", refresh);
+  /* late layout shifts (images, fonts, wrapping) invalidate the cached rects */
+  { const ro = new ResizeObserver(refresh); ro.observe(document.body); if (slot) ro.observe(slot); const h1 = hword && hword.closest("h1"); if (h1) ro.observe(h1); }
   root.classList.contains("wf") && root.classList.add("wf-live");
   frame();
 })();
