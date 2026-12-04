@@ -126,25 +126,6 @@ function copies() {
   }
 }
 
-function reveals() {
-  const motion = window.Motion;
-  const targets = [...document.querySelectorAll(".dl-row, .detect, .download > *")];
-  if (!motion?.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document.documentElement.classList.remove("motion");
-    return;
-  }
-
-  targets.forEach((el, index) => {
-    el.style.opacity = "0";
-    motion.animate(
-      el,
-      { opacity: [0, 1], transform: ["translateY(16px)", "translateY(0px)"] },
-      { duration: 0.7, delay: Math.min(index * 0.07, 0.4), easing: [0.16, 1, 0.3, 1] }
-    );
-  });
-}
-
 markSystem();
 release();
 copies();
-reveals();

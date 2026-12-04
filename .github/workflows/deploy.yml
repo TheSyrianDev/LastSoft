@@ -31,9 +31,12 @@ jobs:
             --exclude='.claude' \
             --exclude='.impeccable' \
             --exclude='app' \
+            --exclude='tools' \
             --exclude='_site' \
+            --exclude='PRODUCT.md' \
+            --exclude='.gitignore' \
             ./ _site/
-          # The React app under app/ is retired; it is not part of the deploy.
+          # app/ (legacy React app and its theme files) and tools/ are not part of the site.
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
