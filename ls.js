@@ -204,9 +204,17 @@
 (() => {
   if (!document.querySelector(".world")) return;
   const r = document.documentElement;
-  let q = 0;
-  const set = () => { q = 0; r.style.setProperty("--sp", Math.min(1, Math.max(0, scrollY / Math.max(1, r.scrollHeight - innerHeight))).toFixed(4)); };
+  let q = 0, max = 1;
+  const measure = () => { max = Math.max(1, r.scrollHeight - innerHeight); };   // cached: read on resize/fonts/themechange/load, not per scroll
+  const set = () => { q = 0; r.style.setProperty("--sp", Math.min(1, Math.max(0, scrollY / max)).toFixed(4)); };
+  const remeasure = () => { measure(); set(); };
   addEventListener("scroll", () => { if (!q) q = requestAnimationFrame(set); }, { passive: true });
-  addEventListener("resize", set);
-  set();
+  addEventListener("resize", remeasure);
+  addEventListener("load", remeasure);
+  document.addEventListener("themechange", remeasure);
+  document.fonts?.ready.then(remeasure);
+  if ("ResizeObserver" in window) new ResizeObserver(remeasure).observe(document.body);
+  // no point animating the backdrop in a hidden tab
+  document.addEventListener("visibilitychange", () => r.toggleAttribute("data-hidden", document.hidden));
+  remeasure();
 })();
