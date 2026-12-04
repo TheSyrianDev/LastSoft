@@ -19,7 +19,7 @@
   /* the mascot flies into the logo slot */
   const slot = document.getElementById("mark-slot");
   const art = slot && slot.querySelector(".mark-art");
-  let fly = null, frameMark = () => {}, sizeMark = () => {};
+  let fly = null, frameMark = () => {}, sizeMark = () => {}, refreshMark = () => {};
   const ratio = 800 / 600;   // the render fills about 75% of its square; the logo image fills all of its own
   if (art) {
     try {
@@ -31,19 +31,26 @@
       root.classList.add("has-fly");
       const logo = () => [...document.querySelectorAll(".top .brand-mark")].find((i) => i.offsetParent) || null;
       let w = 1;
-      sizeMark = () => { w = slot.offsetWidth || w; fly.style.width = fly.style.height = `${w}px`; };
+      let slotR = null;   // hero slot rect in page coords, cached; refreshed on resize/fonts/themechange
+      sizeMark = () => {
+        w = slot.offsetWidth || w; fly.style.width = fly.style.height = `${w}px`;
+        const r = slot.getBoundingClientRect();
+        slotR = { left: r.left + scrollX, top: r.top + scrollY, width: r.width };
+      };
+      refreshMark = sizeMark;
       new ResizeObserver(sizeMark).observe(slot);
       sizeMark();
       frameMark = (q) => {
         const e = ease(q);
-        const from = slot.getBoundingClientRect(), L = logo();
+        if (!slotR) sizeMark();
+        const from = { left: slotR.left - scrollX, top: slotR.top - scrollY, width: slotR.width }, L = logo();
         const lr = L ? L.getBoundingClientRect() : null;
         const toW = lr ? lr.width * ratio : from.width;
         const toX = lr ? lr.left + lr.width / 2 - toW / 2 : from.left, toY = lr ? lr.top + lr.height / 2 - toW / 2 : from.top;
         /* up first, then along the top edge, then it shrinks into the mark slot: the climb happens while
            the headline fades, the glide happens above the page, and the word lands after it */
         const ey = ease(clamp(q / 0.4)), ex = ease(clamp((q - 0.12) / 0.5)), ek = ease(clamp(q / 0.55));
-        const k = (1 + (toW / w - 1) * ek);
+        const k = (1 + (toW / (from.width || w || 1) - 1) * ek);
         const x = from.left + (toX - from.left) * ex, y = from.top + (toY - from.top) * ey;
         fly.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${k.toFixed(4)})`;
         const live = art.dataset.live !== undefined;
@@ -90,34 +97,43 @@
     root.classList.toggle("wf", on); root.classList.toggle("wf-live", on);
     if (wfly) wfly.hidden = !on;
     wordOn = on;
-    if (!on) for (const v of ["--bar", "--dockw", "--hf"]) root.style.removeProperty(v);
+    if (!on) for (const v of ["--dockw", "--hf"]) root.style.removeProperty(v);
     if (!on && navLinks) navLinks.style.transform = "";
   };
   setWord();
-  wide.addEventListener("change", () => { setWord(); queue(); });
+  wide.addEventListener("change", () => { setWord(); wm = null; queue(); });
   if (!wfly) root.classList.remove("wf", "wf-live");
-  const frameWord = (q) => {
+  /* rects are read once here (page coords for the hero word, viewport coords for the sticky bar word),
+     not every frame; refreshed on resize, fonts.ready and themechange */
+  let wm = null;
+  const measureWord = () => {
+    if (!wfly || !wordOn) { wm = null; return; }
     const cs = getComputedStyle(hword);
     wfly.style.fontSize = cs.fontSize;
     wfly.style.color = cs.color;
     const fr = textRect(hword), tr = textRect(bword);
+    wm = { fl: fr.left + scrollX, ft: fr.top + scrollY, fw: fr.width, fh: fr.height, tl: tr.left, tt: tr.top, tw: tr.width, th: tr.height };
+  };
+  const frameWord = (q) => {
+    if (!wm) measureWord();
+    if (!wm) return;
     const ew = ease(clamp((q - 0.3) / 0.7));
-    const sx = 1 + (tr.width / fr.width - 1) * ew, sy = 1 + (tr.height / fr.height - 1) * ew;
-    const x = fr.left + (tr.left - fr.left) * ew, y = fr.top + (tr.top - fr.top) * ew;
+    const sx = 1 + (wm.fw ? wm.tw / wm.fw - 1 : 0) * ew, sy = 1 + (wm.fh ? wm.th / wm.fh - 1 : 0) * ew;
+    const fx = wm.fl - scrollX, fy = wm.ft - scrollY;
+    const x = fx + (wm.tl - fx) * ew, y = fy + (wm.tt - fy) * ew;
     wfly.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
     root.style.setProperty("--dockw", clamp((q - 0.9) / 0.1).toFixed(3));
     root.style.setProperty("--hf", clamp(q / 0.3).toFixed(3));
-    const bar = clamp((q - 0.9) / 0.1);
-    root.style.setProperty("--bar", ease(bar).toFixed(3));
-    root.classList.toggle("wf-bar", bar >= 0.5);
   };
 
   /* studio labels: fallback driver for --p when the browser has no view() timelines */
   const studio = root.classList.contains("js-story") ? document.querySelector("[data-story]") : null;
+  let studioR = null;   // page-coords rect, cached
   const fallback = (vh) => {
     if (!studio) return;
-    const b = studio.getBoundingClientRect();
-    studio.style.setProperty("--p", clamp(((vh - b.top) - 0.1 * b.height) / (0.75 * b.height)).toFixed(4));
+    if (!studioR) { const b = studio.getBoundingClientRect(); studioR = { top: b.top + scrollY, height: b.height }; }
+    const top = studioR.top - scrollY;
+    studio.style.setProperty("--p", clamp(((vh - top) - 0.1 * studioR.height) / (0.75 * studioR.height || 1)).toFixed(4));
   };
   if (studio) {
     const io = new IntersectionObserver((es) => {
@@ -144,9 +160,11 @@
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
   addEventListener("scroll", queue, { passive: true });
-  addEventListener("resize", queue);
-  document.addEventListener("themechange", queue);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+  const refresh = () => { wm = null; studioR = null; refreshMark(); spaceNav(); queue(); };
+  addEventListener("resize", refresh);
+  document.addEventListener("themechange", refresh);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+  addEventListener("load", refresh);
   root.classList.contains("wf") && root.classList.add("wf-live");
   frame();
 })();

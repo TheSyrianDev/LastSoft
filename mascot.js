@@ -560,7 +560,12 @@ function start() {
   }
 
   // settled sleep: nothing fast is moving, a dozen frames a second is plenty
-  const resting = () => state === "sleep" && now() - t0 > T.DRIFT_DELAY + T.DRIFT_TIME + 1.5 && !press;
+  // docked in the top bar he is just the mark: same low rate, refreshed on scroll
+  let dockedNow = false;
+  const syncDocked = () => { const d = docked(); if (d !== dockedNow) { dockedNow = d; kick(); } };
+  addEventListener("scroll", syncDocked, { passive: true });
+  addEventListener("resize", syncDocked);
+  const resting = () => !press && (dockedNow || (state === "sleep" && now() - t0 > T.DRIFT_DELAY + T.DRIFT_TIME + 1.5));
 
   function tick() {
     raf = 0;
@@ -571,8 +576,9 @@ function start() {
     if (!host.dataset.live) { host.dataset.live = "1"; }
     schedule();
   }
+  let lost = false;
   function schedule() {
-    if (raf || timer || !visible || document.hidden) return;
+    if (lost || raf || timer || !visible || document.hidden) return;
     if (resting()) timer = setTimeout(() => { timer = 0; raf = requestAnimationFrame(tick); }, 1000 / T.SLEEP_FPS);
     else raf = requestAnimationFrame(tick);
   }
@@ -583,14 +589,16 @@ function start() {
     schedule();
   }
 
-  if (new URLSearchParams(location.search).has("mascot-test")) {
-    // test hook, only with ?mascot-test in the URL
-    window.__mascot = {
-      sleepNow(at = 0) { toSleep(); t0 = now() - at; kick(); },
-      state: () => ({ state, phase, ball: [+geo.bx.toFixed(2), +geo.by.toFixed(2), +geo.br.toFixed(2)], lid: +sp.lid.x.toFixed(2), happy: +sp.happy.x.toFixed(2), raf: !!raf, timer: !!timer }),
-    };
-  }
-
+  // GPU reset: drop the canvas and let the <img> render show again
+  canvas.addEventListener("webglcontextlost", (e) => {
+    e.preventDefault();
+    lost = true;
+    if (raf) cancelAnimationFrame(raf);
+    if (timer) clearTimeout(timer);
+    raf = timer = 0;
+    canvas.remove();
+    delete host.dataset.live;
+  });
   canvas.className = "mark-live";
   host.append(canvas);
   size();

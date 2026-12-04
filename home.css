@@ -430,17 +430,10 @@ main > .facts-wrap { padding-block: var(--space-2xl); }
 }
 
 /* The logo assembles in the top bar. On wide screens the bar is empty at the top of the page: the mascot
-   flies in as the mark and the hero's "last AI" flies in as the wordmark; the veil, links and buttons fade
-   in once both have landed. html.wf is set in the page head (wide + motion allowed) and removed again by
+   flies in as the mark and the hero's "last AI" flies in as the wordmark; the bar itself stays visible and centred, and slides to its place as you scroll. html.wf is set in the page head (wide + motion allowed) and removed again by
    story.js if anything fails; html.wf-live means the flight is running. Without them (no JS, reduced
    motion, narrow phones, failure) the bar is a normal visible bar. Focus inside the bar shows it. */
-.wf .top-nav, .wf .top-end { opacity: var(--bar, 0); translate: 0 calc((1 - var(--bar, 0)) * -0.6rem); }
-.wf .top::before, .wf[data-scrolled] .top::before { opacity: var(--bar, 0); transition: none; }
-.wf .top-in { pointer-events: none; }
-.wf .top-in > *, .wf .top-end > * { pointer-events: none; }
-.wf-bar .top-in > *, .wf-bar .top-end > * { pointer-events: auto; }
-.wf .top:focus-within { --bar: 1; --dock: 1; --dockw: 1; }
-.wf .top:focus-within .top-in > *, .wf .top:focus-within .top-end > * { pointer-events: auto; }
+.wf .top:focus-within { --dock: 1; --dockw: 1; }
 .wf-live .top .brand-mark { opacity: var(--dock, 0); }
 .wf-live .b-word { opacity: var(--dockw, 0); }
 .wf-live .h-word { visibility: hidden; }
