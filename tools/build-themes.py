@@ -129,7 +129,7 @@ def main() -> int:
     args = parser.parse_args()
 
     dirs = [pathlib.Path(d) for d in args.themes_dir] if args.themes_dir else DEFAULT_DIRS
-    root = pathlib.Path(__file__).resolve().parent.parent
+    root = pathlib.Path(__file__).resolve().parent.parent / "app" / "legacy"
 
     found: dict[str, dict[str, str]] = {}
     for base in dirs:

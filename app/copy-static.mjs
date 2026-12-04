@@ -20,12 +20,6 @@ for (const file of [
   "downloads.html",
   "downloads.js",
   "install.sh",
-  // shared by the static pages, which reference these at the site root
-  "fx.js",
-  "theme.js",
-  "themes.js",
-  "style.css",
-  "themes.css",
 ]) {
   copyFileSync(join(root, file), join(out, file));
   console.log(`copied ${file}`);
