@@ -504,3 +504,38 @@ body { background: transparent; }
   :root[data-scrolled] .top-in, .doc-side, .foot-in { background: var(--color-paper-2); }
   .theme-btn, .menu-btn, .btn-line, .btn-ghost { background: var(--color-paper-2); }
 }
+
+/* Preferences dialog (ls.js builds it): one segmented choice, Theme Auto / Light / Dark.
+   Copied from the portfolio's style.css, with LastSoft's colour tokens. */
+.prefs { position: fixed; inset: 0; margin: auto; width: min(26rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); overflow: auto; padding: 0; border: 0; border-radius: 1.6rem; color: var(--color-ink); background: transparent; }
+.prefs::backdrop { background: color-mix(in srgb, var(--color-paper) 38%, transparent); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.prefs-in {
+  position: relative; display: grid; gap: var(--space-md); padding: 1.6rem 1.5rem 1.4rem; border-radius: inherit;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
+  border: var(--glass-edge);
+  box-shadow: var(--glass-shine), 0 30px 80px -20px rgb(0 0 0 / 0.45);
+}
+.prefs h2 { font-size: var(--text-xl); }
+.prefs p { margin: 0.35rem 0 0; color: var(--color-ink-2); font-size: var(--text-sm); }
+.prefs fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 0.55rem; }
+.prefs legend { padding: 0; margin-bottom: 0.55rem; font: 500 var(--text-xs)/1 var(--font-mono); letter-spacing: 0.08em; color: var(--color-ink-3); }
+.seg { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.3rem; padding: 0.3rem; border-radius: 999px; background: color-mix(in srgb, var(--color-paper) 40%, transparent); border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent); touch-action: none; user-select: none; -webkit-user-select: none; }
+.seg-thumb { position: absolute; left: 0; top: 0.3rem; bottom: 0.3rem; width: 0; border-radius: 999px; pointer-events: none; will-change: transform; background: color-mix(in srgb, var(--color-ink) 12%, transparent); -webkit-backdrop-filter: blur(6px) saturate(1.4); backdrop-filter: blur(6px) saturate(1.4); box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 26%, transparent), inset 0 -1px 0 color-mix(in srgb, #000 12%, transparent), 0 0 0 1px color-mix(in srgb, var(--color-spark) 55%, transparent); transition: box-shadow 220ms var(--ease-out), background-color 220ms var(--ease-out); }
+.seg.held .seg-thumb { background: color-mix(in srgb, var(--color-ink) 16%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 34%, transparent), 0 0 0 1px color-mix(in srgb, var(--color-spark) 75%, transparent), 0 10px 24px -10px rgb(0 0 0 / 0.55); }
+.seg.held { cursor: grabbing; }
+.seg label { position: relative; z-index: 1; display: grid; place-items: center; min-height: 2.5rem; padding: 0 0.7rem; border-radius: 999px; cursor: pointer; color: var(--color-ink-2); font-size: var(--text-sm); transition: background-color 250ms var(--ease-out), color 250ms var(--ease-out); }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label:hover { color: var(--color-ink); }
+.seg label:has(input:checked) { color: var(--color-ink); }
+.seg:not(:has(.seg-thumb)) label:has(input:checked) { background: color-mix(in srgb, var(--color-ink) 12%, transparent); }
+.seg label:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.prefs-go { justify-self: stretch; min-height: 2.9rem; border: 0; border-radius: 999px; cursor: pointer; background: var(--color-solid); color: var(--color-solid-ink); font: 600 var(--text-base)/1 var(--font-body); transition: transform 160ms var(--ease-out), background-color 200ms var(--ease-out); }
+.prefs-go:hover { background: var(--color-solid-hover); }
+.prefs-go:active { transform: scale(0.98); }
+.prefs-go:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.prefs[open] { animation: prefs-in 420ms var(--ease-out) both; }
+@keyframes prefs-in { from { opacity: 0; transform: translateY(12px) scale(0.97); } }
+@media (prefers-reduced-motion: reduce) { .prefs[open] { animation: none; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .prefs-in { background: var(--color-paper-2); } }
+.foot .prefs-open { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }

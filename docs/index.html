@@ -16,7 +16,7 @@
 <meta name="twitter:image" content="https://thesyriandev.github.io/LastSoft/assets/share-card.png">
 <meta name="theme-color" content="#f2ead6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15251c" media="(prefers-color-scheme: dark)">
-<script>(function(){var t;try{t=localStorage.getItem("lastai-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})();</script>
+<script>(function(){var t;try{if(localStorage.getItem("tsd-theme")==null&&localStorage.getItem("lastai-theme")!=null){localStorage.setItem("tsd-theme",localStorage.getItem("lastai-theme"));localStorage.removeItem("lastai-theme")}t=localStorage.getItem("tsd-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -204,6 +204,7 @@ mdl download Qwen/Qwen3-0.6B --include "*.gguf" --local-dir ~/AI/Models</code></
       <a href="../docs/" aria-current="page">Docs</a>
       <a href="https://github.com/TheSyrianDev/LastAI">GitHub</a>
       <a href="https://github.com/TheSyrianDev/LastAI/blob/main/LICENSE">PolyForm NC 1.0.0</a>
+    <button class="prefs-open" type="button" data-prefs-open>Preferences</button>
     </nav>
   </div>
 </footer>
