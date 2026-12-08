@@ -163,7 +163,7 @@ a:active { color: var(--color-accent-press); }
 }
 .top-nav a:hover { color: var(--color-ink); }
 .top-nav a[aria-current="page"] { color: var(--color-ink); box-shadow: inset 0 -2px 0 var(--color-spark); }
-.top-end { display: flex; align-items: center; gap: var(--space-xs); margin-left: auto; }
+.top-end { display: flex; align-items: center; gap: var(--space-xs); margin-inline-start: auto; }
 
 .menu-btn {
   display: none;
@@ -551,13 +551,41 @@ body { background: transparent; }
     background: var(--color-paper); border: var(--glass-edge); box-shadow: var(--glass-shadow);
   }
 }
-@media (max-width: 380px) {
-  .top-in, :root[data-scrolled] .top-in { gap: 0.4rem; padding-inline: 0.6rem 0.35rem; }
+/* the language button made the phone row one button longer: tighter buttons keep it on one row */
+@media (max-width: 520px) {
+  .top-in, :root[data-scrolled] .top-in { gap: 0.5rem; }
   .top-end { gap: 0.3rem; }
-  .brand { font-size: 1.3rem; }
-  .top-end .btn-sm { padding-inline: 0.6rem; }
+  .top-end .theme-btn { width: 2rem; height: 2rem; }
+  .top-end .btn-sm, .menu-btn { padding-inline: 0.6rem; }
+}
+@media (max-width: 400px) {
+  .top-in, :root[data-scrolled] .top-in { gap: 0.35rem; }
+  .top-end { gap: 0.25rem; }
+  .top-end .theme-btn { width: 1.85rem; height: 1.85rem; }
+  .top-end .btn-sm, .menu-btn { padding-inline: 0.5rem; font-size: 0.8rem; }
+}
+@media (max-width: 380px) {
+  .top-in, :root[data-scrolled] .top-in { gap: 0.35rem; padding-inline: 0.6rem 0.35rem; }
+  .brand { font-size: 1.2rem; }
 }
 @media (max-width: 340px) {
-  .brand { font-size: 1.15rem; }
-  .top-end .btn-sm { padding-inline: 0.45rem; font-size: 0.8rem; }
+  .brand { font-size: 1.05rem; }
+  .top-end .btn-sm, .menu-btn { padding-inline: 0.4rem; font-size: 0.75rem; }
+  .top-end .theme-btn { width: 1.7rem; height: 1.7rem; }
 }
+
+/* Arabic pages (ar/): Arabic fonts, no letter-spacing (it breaks joined letters), the language button's glyph */
+:root[lang="ar"] {
+  --font-display: "Readex Pro", "IBM Plex Sans Arabic", "Instrument Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Instrument Sans", system-ui, sans-serif;
+}
+:root[lang="ar"] body, :root[lang="ar"] h1, :root[lang="ar"] h2, :root[lang="ar"] h3, :root[lang="ar"] h4,
+:root[lang="ar"] .btn, :root[lang="ar"] p, :root[lang="ar"] li { letter-spacing: 0; }
+:root[lang="ar"] .b-word, :root[lang="ar"] .h-word, :root[lang="ar"] code, :root[lang="ar"] pre, :root[lang="ar"] kbd { direction: ltr; unicode-bidi: isolate; }
+:root[lang="ar"] pre { text-align: left; }
+.lang-btn { text-decoration: none; color: inherit; font: 600 0.95rem/1 "IBM Plex Sans Arabic", var(--font-body); }
+.lang-btn[lang="en"] { font: 600 0.72rem/1 var(--font-body); letter-spacing: 0.02em; }
+/* Arabic pages: version numbers, sizes and file names read left to right inside the Arabic line */
+:root[lang="ar"] #detect-version, :root[lang="ar"] .dl-size, :root[lang="ar"] .dl-packages a,
+:root[lang="ar"] .dl-flag { direction: ltr; unicode-bidi: isolate; }
+:root[lang="ar"] p code, :root[lang="ar"] li code, :root[lang="ar"] td code { white-space: nowrap; }

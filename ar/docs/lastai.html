@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var g;try{g=localStorage.getItem("tsd-lang")}catch(e){}var p=location.pathname,m=p.match(/^(.*?\/LastSoft\/)(ar\/)?(.*)$/);if(!m)return;var a=!!m[2];if(g==="ar"&&!a)location.replace(m[1]+"ar/"+m[3]+location.hash);else if(g==="en"&&a)location.replace(m[1]+m[3]+location.hash)})();</script>
+<title>Last AI · التوثيق</title>
+<meta name="description" content="ثبّت Last AI وشغّله: تطبيق سطح المكتب، وعميل الطرفية lai، والنواة lai-core. المزوّدون والنماذج والذاكرة وفريق الأقسام والأذونات وأماكن الملفات.">
+<link rel="alternate" hreflang="en" href="https://omarbarood.is-a.dev/LastSoft/docs/lastai.html">
+<link rel="alternate" hreflang="ar" href="https://omarbarood.is-a.dev/LastSoft/ar/docs/lastai.html">
+<link rel="icon" href="../../assets/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="icon" href="../../assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="../../assets/lastai.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:title" content="Last AI · التوثيق">
+<meta property="og:image" content="https://omarbarood.is-a.dev/LastSoft/assets/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://omarbarood.is-a.dev/LastSoft/assets/share-card.jpg">
+<meta property="og:image:alt" content="الصفحة الرئيسية لـ Last AI: آخر تطبيق ذكاء اصطناعي ستحتاجه، وبجانبه تميمته السوداء.">
+<meta name="theme-color" content="#f2ead6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15251c" media="(prefers-color-scheme: dark)">
+<script>(function(){var t;try{if(localStorage.getItem("tsd-theme")==null&&localStorage.getItem("lastai-theme")!=null){localStorage.setItem("tsd-theme",localStorage.getItem("lastai-theme"));localStorage.removeItem("lastai-theme")}t=localStorage.getItem("tsd-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="preload" href="../../assets/fonts/quicksand-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../ls.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<div class="world" aria-hidden="true"><i class="w-a"></i><i class="w-b"></i><i class="w-c"></i></div>
+
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../" aria-label="Last AI، الصفحة الرئيسية">
+      <img class="brand-mark brand-mark-dark" src="../../assets/brand/logo-dark.png" alt="" width="256" height="255">
+      <img class="brand-mark brand-mark-light" src="../../assets/brand/logo-light.png" alt="" width="256" height="255">
+      <span class="b-word">last <span class="b-word-accent">AI</span></span>
+    </a>
+    <nav class="top-nav" id="top-nav" aria-label="الموقع">
+      <a href="../#runs">ما الذي يعمل وأين</a>
+      <a href="../#team">الأقسام</a>
+      <a href="../#parts">الأجزاء</a>
+      <a href="../docs/" aria-current="page">التوثيق</a>
+      <a href="https://github.com/TheSyrianDev/LastAI">الشيفرة</a>
+    </nav>
+    <div class="top-end">
+      <a class="theme-btn lang-btn" href="../../docs/lastai.html" hreflang="en" lang="en" data-lang-switch="en" aria-label="English">EN</a>
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="تبديل المظهر"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+      <a class="btn btn-solid btn-sm" href="../downloads.html">تنزيل</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">القائمة</button>
+    </div>
+  </div>
+</header>
+
+<div class="doc-shell wrap">
+  <aside class="doc-side">
+    <h2>المجموعة</h2>
+    <ul>
+      <li><a href="./">نظرة عامة</a></li>
+      <li><a href="vision.html">الرؤية</a></li>
+    </ul>
+    <h2>الأجزاء</h2>
+    <ul>
+      <li><a href="lastai.html" aria-current="page">Last AI <code>LAI</code></a></li>
+      <li><a href="harness.html">LastHarness <code>LH</code></a></li>
+      <li><a href="engine.html">LastEngine <code>LE</code></a></li>
+      <li><a href="model-downloader.html">Model-Downloader <code>MDL</code></a></li>
+    </ul>
+    <h2>روابط أخرى</h2>
+    <ul>
+      <li><a href="../">موقع Last AI</a></li>
+      <li><a href="../downloads.html">التنزيلات</a></li>
+      <li><a href="https://github.com/TheSyrianDev">GitHub</a></li>
+    </ul>
+  </aside>
+
+  <main class="doc" id="main">
+    <p class="eyebrow">الجزء LAI · <bdi>0.1.0-alpha.3</bdi></p>
+    <h1>Last AI</h1>
+    <p class="lede">استوديو ذكاء اصطناعي محلي أولاً لحاسوب شخص واحد. تطبيق لسطح المكتب وعميل للطرفية، أمام نواة صغيرة تحفظ المحادثة والذاكرة والأدوات والمصاريف وفريق العاملين.</p>
+
+    <div class="note">
+      <p>نسخة ألفا. جُرّبت على لينكس (Omarchy) وويندوز؛ نسخة macOS تُبنى في CI لكن لم يستخدمها أحد يومياً بعد. توقّع تغييرات تكسر ما قبلها.</p>
+    </div>
+
+    <h2>ثلاثة برامج</h2>
+    <table>
+      <tbody>
+        <tr><td><code>lai-core</code></td><td>النواة. تحفظ الحالة، ولا تستمع إلا على <code>127.0.0.1:7842</code>.</td></tr>
+        <tr><td><code>lai</code></td><td>عميل الطرفية.</td></tr>
+        <tr><td><code>lai-gui</code></td><td>تطبيق سطح المكتب. يجد النواة ورمزها وحده.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">تغيّر اسم البرامج والمجلدات إلى <code>lai</code> في 21 تشرين الثاني، بعد صدور <bdi>0.1.0-alpha.3</bdi>. ما زالت حزم alpha.3 تثبّت <code>lastaid</code> و<code>lastai-gui</code> و<code>~/.local/share/lastai/</code>. هذه الصفحة تستخدم الأسماء الجديدة، وهي التي يستخدمها الإصدار القادم والبناء من الشيفرة.</p>
+    <p>العميلان خفيفان: كل ما يعرضانه يأتي من النواة عبر localhost. أوقف النواة ولن يجد التطبيق من يكلّمه.</p>
+
+    <h2>التثبيت</h2>
+    <p>الحزم الجاهزة مرفقة بكل <a href="https://github.com/TheSyrianDev/LastAI/releases">إصدار على GitHub</a>: <code>.deb</code> و<code>.rpm</code> وحزمة Arch وملف AppImage وملف zip لويندوز وتطبيق macOS غير موقَّع <code>.app</code> داخل zip. وعلى لينكس، <a href="../downloads.html">سكربت صفحة التنزيل</a> يتعرّف على توزيعتك أولاً.</p>
+    <p>من المصدر، مع Rust المستقرة:</p>
+<pre><code>cargo build --release                         # all four programs
+cargo build --release -p lai-core -p lai-tui  # just the core and terminal</code></pre>
+
+    <h2>التشغيل الأول</h2>
+<pre><code>lai setup   # twelve questions; Enter accepts each default
+lai-core    # start the core (reads config.toml)
+lai         # chat
+lai-gui     # or the desktop app, with the core running</code></pre>
+    <p>لتبقى النواة تعمل بعد كل تسجيل دخول: <code>lai service preview</code> ثم <code>lai service install</code>. هذا يكتب خدمة systemd <em>للمستخدم</em>، بلا sudo، فإغلاق الطرفية لا يوقف النواة أبداً.</p>
+
+    <h2>المزوّدون والنماذج</h2>
+    <p>المزوّد خادم يجيب في المحادثة: llama-swap أو llama.cpp أو Ollama أو LM Studio، أو أي نقطة متوافقة مع OpenAI، أو واجهة سحابية على طريقة Anthropic. أضِفها واختبرها في صفحة النماذج والمفاتيح، أو بالأمر <code>lh settings</code>. تُقرأ مفاتيح API من متغيرات بيئة تسمّيها أنت. ولا يُرسَل شيء إلى مزوّد لم تُضفه.</p>
+    <p>تبحث الصفحة نفسها في Hugging Face عن ملفات GGUF وتجمع النتائج بحسب ملاءمتها لذاكرة هذا الجهاز (<em>تتسع في الذاكرة</em>، <em>ضيّقة</em>، <em>كبيرة جداً</em>، <em>الحجم غير معروف</em>)، ثم تنزّلها في <code>~/AI/Models/</code>. والنموذج الذي لا يشغّله موجّه llama-swap بعد يأخذ زر <em>تشغيل</em> ينسخ ملفات الموجّه احتياطياً ويتحقق من المصفوفة ويعيد تشغيل الموجّه. أما النماذج التي تعمل أصلاً فيظهر لها <em>استخدمه في المحادثة</em>.</p>
+    <p>قسم «إنشاء» في الصفحة نفسها يصنع صوراً (Z-Image Turbo) ومقاطع فيديو قصيرة (Wan 2.2 TI2V-5B) عبر ComfyUI محلي على <code>127.0.0.1:8188</code>، ويحفظها في <code>~/AI/Create/</code>. مهام الصور والفيديو تأخذ قفل الجهاز وتحرّر ذاكرة GPU عند انتهائها، فتنتظر ما دامت جلسة أخرى تمسكه. ComfyUI وأوزانه ليسا جزءاً من المستودع.</p>
+
+    <h2>الذاكرة والتعلّم والفريق</h2>
+    <ul>
+      <li><strong>الذاكرة</strong> ملاحظات Markdown في <code>~/.local/share/lai/memory/</code>. اقرأها وعدّلها واحذفها. النواة تعدّ الملفات هي الحقيقة.</li>
+      <li><strong>التعلّم</strong> ينتج قواعد وملاحظات أسلوب ومهارات. كل واحدة تنتظر موافقتك؛ وما يُطبَّق دون سؤال يُسجَّل لتتمكن من التراجع عنه.</li>
+      <li><strong>الفريق</strong> أقسام من عاملين لكل منهم دور، وكل قسم ملف Markdown: القائد والأعضاء والنموذج والأدوات وحصة من الذاكرة. أعطِ القسم هدفاً بالأمر <code>lh team run</code> فيخطط قائده، ويعمل عاملوه معاً حتى الحد الذي تضعه، ويراجع القائد كل نتيجة قبل أن تراها. الأقسام تتداخل؛ والقسم الفرعي خطوة، إن فشل عاد فشله خطوةً فاشلة.</li>
+      <li><strong>الأذونات</strong> على درجات: القراءة حرّة، والكتابة تسأل مرة واحدة، وكل ما فيه خطر يسأل دائماً. الملاحظات والقواعد الحساسة لا تُستخدم إلا مع نموذج على هذا الجهاز.</li>
+    </ul>
+
+    <h2>أوامر تستحق أن تعرفها</h2>
+    <table>
+      <tbody>
+        <tr><td><code>lh setup</code></td><td>أسئلة التشغيل الأول.</td></tr>
+        <tr><td><code>lh settings</code></td><td>اعرض كل إعداد وغيّره (<code>set</code>، <code>reset</code>).</td></tr>
+        <tr><td><code>lh memory</code></td><td>الملاحظات التي يحفظها المساعد.</td></tr>
+        <tr><td><code>lh learn</code></td><td>قواعد وأسلوب ومهارات واقتراحات تنتظرك.</td></tr>
+        <tr><td><code>lh team</code></td><td>الأدوار، وأنواع النماذج، والأقسام، والأهداف، والعاملون، ووضع الغياب، ومجلدات الإضافات.</td></tr>
+        <tr><td><code>lh mcp</code></td><td>خوادم MCP. لا يعمل شيء منها حتى توافق عليه.</td></tr>
+        <tr><td><code>lh trust &lt;folder&gt;</code></td><td>أيّ مجلدات المشاريع يحق لها أن تجلب خوادم MCP خاصة بها.</td></tr>
+        <tr><td><code>lh devices</code></td><td>اربط متصفحاً برمز PIN، واعرض المتصفحات المربوطة، وأزلها.</td></tr>
+        <tr><td><code>lh channels</code></td><td>Telegram وMatrix وSlack وSignal، متوقفة حتى تشغّلها.</td></tr>
+        <tr><td><code>lh export</code> / <code>lh import</code></td><td>انقل الذاكرة والقواعد والأسلوب والأدوار والأقسام.</td></tr>
+        <tr><td><code>lh service</code></td><td>شغّل النواة عند تسجيل الدخول.</td></tr>
+      </tbody>
+    </table>
+    <p>لكل أمر <code>help</code>، ويعمل والنواة متوقفة: <code>lh team help</code>.</p>
+
+    <h2>أين تُحفظ الملفات</h2>
+    <table>
+      <tbody>
+        <tr><td><code>~/.config/lai/config.toml</code></td><td>الإعدادات. وبجانبه ملف <code>spend.toml</code> اختياري للأسعار.</td></tr>
+        <tr><td><code>~/.local/share/lai/</code></td><td><code>lai.db</code> (سجل النشاط والقواعد والفهارس)، <code>memory/</code>، <code>skills/</code>، <code>team/</code>، <code>mcp.json</code>، <code>web/</code>.</td></tr>
+        <tr><td><code>$XDG_RUNTIME_DIR/lai/token</code></td><td>الرمز الذي يحتاجه العميلان. ليس في مجلدك الشخصي.</td></tr>
+        <tr><td><code>~/.config/lai/themes/</code></td><td>المظاهر: مجلد لكل مظهر، فيه <code>theme.toml</code>، واختيارياً <code>background.png</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>ما لم يصل بعد</h2>
+    <ul>
+      <li>تطبيق للهاتف، وأي تصميم بصري نهائي (لا شعار ولا ألوان هوية داخل التطبيق).</li>
+      <li>مثبّتات وتحديثات موقّعة؛ تقارير الأعطال جاهزة لكنها لا تُرسل.</li>
+      <li>المرحِّل المستضاف، والاشتراكات، ومزامنة الذاكرة.</li>
+      <li>أن يحمّل العاملون النماذج المحلية ويفرّغوها بأنفسهم. يستطيعون عرض النماذج، واختيار واحد من مزوّديك، واقتراح مزوّد جديد لتوافق عليه.</li>
+      <li>تثبيت إضافة من رابط (المجلدات فقط حالياً)، والمهارات على مستوى المشروع.</li>
+      <li>قنوات المراسلة مجرّبة على حسابات حقيقية؛ هي الآن تعمل مع بدائل وهمية.</li>
+    </ul>
+
+    <div class="pager"><a href="./">&rarr; نظرة عامة</a> <a href="harness.html">التالي: LastHarness &larr;</a></div>
+  </main>
+</div>
+<footer class="foot">
+  <div class="foot-in wrap">
+    <span>Last AI, made by <a href="https://omarbarood.is-a.dev/">Omar Barood</a></span>
+    <nav class="foot-nav" aria-label="التذييل">
+      <a href="../downloads.html">التنزيلات</a>
+      <a href="../docs/" aria-current="page">التوثيق</a>
+      <a href="https://github.com/TheSyrianDev/LastAI">GitHub</a>
+      <a href="https://github.com/TheSyrianDev/LastAI/blob/main/LICENSE">PolyForm NC 1.0.0</a>
+    <button class="prefs-open" type="button" data-prefs-open>التفضيلات</button>
+    </nav>
+  </div>
+</footer>
+
+<script src="../../ls.js" defer></script>
+</body>
+</html>

@@ -24,10 +24,10 @@ function bytes(n) {
 }
 
 function formatDate(iso) {
-  if (!iso) return "unknown";
+  if (!iso) return T("unknown", "غير معروف");
   const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "unknown";
-  return d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  if (Number.isNaN(d.getTime())) return T("unknown", "غير معروف");
+  return d.toLocaleDateString(AR ? "ar-SY-u-nu-latn" : undefined, { day: "numeric", month: "short", year: "numeric" });
 }
 
 function detectOS() {
@@ -39,12 +39,15 @@ function detectOS() {
   return "other";
 }
 
+const AR = document.documentElement.lang === "ar";
+const T = (en, ar) => (AR ? ar : en);
+
 const OS_LABEL = {
-  linux: "Linux · the script checks your distribution",
+  linux: T("Linux · the script checks your distribution", "لينكس · السكربت يتعرّف على توزيعتك"),
   windows: "Windows",
   macos: "macOS",
-  android: "Android: no build for this",
-  other: "Unrecognised system",
+  android: T("Android: no build for this", "أندرويد: لا نسخة له"),
+  other: T("Unrecognised system", "نظام غير معروف"),
 };
 
 function markSystem() {
@@ -59,7 +62,7 @@ function markSystem() {
     row.dataset.detected = "true";
     const flag = row.querySelector("[data-flag-for]");
     if (flag) {
-      flag.textContent = "your system";
+      flag.textContent = T("your system", "نظامك");
       flag.dataset.detected = "true";
     }
   }
@@ -76,8 +79,8 @@ async function release() {
     const list = await response.json();
     rel = list?.[0];
   } catch {
-    if (versionOut) versionOut.textContent = "on the release page";
-    if (dateOut) dateOut.textContent = "unknown";
+    if (versionOut) versionOut.textContent = T("on the release page", "في صفحة الإصدار");
+    if (dateOut) dateOut.textContent = T("unknown", "غير معروف");
     return;
   }
 
@@ -112,14 +115,14 @@ function copies() {
       const value = holder?.dataset.copy ?? "";
       try {
         await navigator.clipboard.writeText(value);
-        button.textContent = "Copied";
+        button.textContent = T("Copied", "نُسخ");
         button.dataset.copied = "true";
         setTimeout(() => {
-          button.textContent = "Copy";
+          button.textContent = T("Copy", "نسخ");
           delete button.dataset.copied;
         }, 1800);
       } catch {
-        button.textContent = "Select it";
+        button.textContent = T("Select it", "حدّده");
         window.getSelection?.()?.selectAllChildren(holder.querySelector("code"));
       }
     });

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var g;try{g=localStorage.getItem("tsd-lang")}catch(e){}var p=location.pathname,m=p.match(/^(.*?\/LastSoft\/)(ar\/)?(.*)$/);if(!m)return;var a=!!m[2];if(g==="ar"&&!a)location.replace(m[1]+"ar/"+m[3]+location.hash);else if(g==="en"&&a)location.replace(m[1]+m[3]+location.hash)})();</script>
+<title>Model-Downloader · التوثيق</title>
+<meta name="description" content="توثيق Model-Downloader: نماذج ومجموعات بيانات من Hugging Face Hub وModelScope و(لمن يفعّله) Pirate Face، ونقل مجزّأ يُستأنف، وتحقّق، وقائمة انتظار في الخلفية، وإدارة للرموز.">
+<link rel="alternate" hreflang="en" href="https://omarbarood.is-a.dev/LastSoft/docs/model-downloader.html">
+<link rel="alternate" hreflang="ar" href="https://omarbarood.is-a.dev/LastSoft/ar/docs/model-downloader.html">
+<link rel="icon" href="../../assets/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="icon" href="../../assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="../../assets/lastai.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:title" content="Model-Downloader · التوثيق">
+<meta property="og:image" content="https://omarbarood.is-a.dev/LastSoft/assets/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://omarbarood.is-a.dev/LastSoft/assets/share-card.jpg">
+<meta property="og:image:alt" content="الصفحة الرئيسية لـ Last AI: آخر تطبيق ذكاء اصطناعي ستحتاجه، وبجانبه تميمته السوداء.">
+<meta name="theme-color" content="#f2ead6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15251c" media="(prefers-color-scheme: dark)">
+<script>(function(){var t;try{if(localStorage.getItem("tsd-theme")==null&&localStorage.getItem("lastai-theme")!=null){localStorage.setItem("tsd-theme",localStorage.getItem("lastai-theme"));localStorage.removeItem("lastai-theme")}t=localStorage.getItem("tsd-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="preload" href="../../assets/fonts/quicksand-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../ls.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<div class="world" aria-hidden="true"><i class="w-a"></i><i class="w-b"></i><i class="w-c"></i></div>
+
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../" aria-label="Last AI، الصفحة الرئيسية">
+      <img class="brand-mark brand-mark-dark" src="../../assets/brand/logo-dark.png" alt="" width="256" height="255">
+      <img class="brand-mark brand-mark-light" src="../../assets/brand/logo-light.png" alt="" width="256" height="255">
+      <span class="b-word">last <span class="b-word-accent">AI</span></span>
+    </a>
+    <nav class="top-nav" id="top-nav" aria-label="الموقع">
+      <a href="../#runs">ما الذي يعمل وأين</a>
+      <a href="../#team">الأقسام</a>
+      <a href="../#parts">الأجزاء</a>
+      <a href="../docs/" aria-current="page">التوثيق</a>
+      <a href="https://github.com/TheSyrianDev/LastAI">الشيفرة</a>
+    </nav>
+    <div class="top-end">
+      <a class="theme-btn lang-btn" href="../../docs/model-downloader.html" hreflang="en" lang="en" data-lang-switch="en" aria-label="English">EN</a>
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="تبديل المظهر"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+      <a class="btn btn-solid btn-sm" href="../downloads.html">تنزيل</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">القائمة</button>
+    </div>
+  </div>
+</header>
+
+<div class="doc-shell wrap">
+  <aside class="doc-side">
+    <h2>المجموعة</h2>
+    <ul>
+      <li><a href="./">نظرة عامة</a></li>
+      <li><a href="vision.html">الرؤية</a></li>
+    </ul>
+    <h2>الأجزاء</h2>
+    <ul>
+      <li><a href="lastai.html">Last AI <code>LAI</code></a></li>
+      <li><a href="harness.html">LastHarness <code>LH</code></a></li>
+      <li><a href="engine.html">LastEngine <code>LE</code></a></li>
+      <li><a href="model-downloader.html" aria-current="page">Model-Downloader <code>MDL</code></a></li>
+    </ul>
+    <h2>روابط أخرى</h2>
+    <ul>
+      <li><a href="../">موقع Last AI</a></li>
+      <li><a href="../downloads.html">التنزيلات</a></li>
+      <li><a href="https://github.com/TheSyrianDev">GitHub</a></li>
+    </ul>
+  </aside>
+
+  <main class="doc" id="main">
+    <p class="eyebrow">الجزء Model-Downloader · v0.4.0-rc.1</p>
+    <h1>Model-Downloader</h1>
+    <p class="lede">أداة تنزيل بلغة Rust للنماذج ومجموعات البيانات أينما كانت: Hugging Face Hub وModelScope، وPirate Face عبر BitTorrent لمن يفعّله. نقل مجزّأ يُستأنف مع تحقّق، وقائمة انتظار تستمر بعد إغلاق الطرفية، ولا رأي لها فيما تفعله بالملفات.</p>
+
+    <div class="note">
+      <p>نسخة بيتا. فيها اختبارات وتعمل، لكنها لم تُستخدم كثيراً خارج جهاز كاتبها.</p>
+    </div>
+
+    <h2>التثبيت</h2>
+<pre><code>cargo install --path crates/hfd-cli      # needs Rust 1.88 or newer</code></pre>
+    <p>يُثبَّت ملفان تنفيذيان، <code>mdl</code> و<code>Model-Downloader</code>. وهما البرنامج نفسه.</p>
+
+    <h2>نزّل شيئاً</h2>
+<pre><code>mdl download &lt;repo-id | hf:// URI | web URL&gt; [paths...]
+
+mdl download Qwen/Qwen3-0.6B --include "*.safetensors" --local-dir ./model
+mdl download &lt;repo&gt; &lt;file.gguf&gt; --local-dir ./models --flat
+mdl download &lt;repo&gt; --dry-run        # resolve the files, print the plan, fetch nothing</code></pre>
+    <p><code>--flat</code> يضع الملفات بأسمائها دون مجلدات فرعية، وهذا ما يريده مجلد llama-swap عادة. و<code>--dry-run</code> أسلم طريقة لترى كم سيكلّفك مستودع ما.</p>
+
+    <h2>ثلاثة مصادر</h2>
+    <p>Hugging Face هو الافتراضي. أما المصدران الآخران فيُختاران صراحة بالخيار <code>--source</code>، ولا انتقال خفيّ بينها، فالنموذج المفقود على أحدها لا يتحول أبداً إلى تنزيل مختلف.</p>
+    <table>
+      <thead><tr><th>الشيفرة</th><th>كيف تجلب</th></tr></thead>
+      <tbody>
+        <tr><td><code>hf</code> <span class="muted">(الافتراضي)</span></td><td>واجهة Hugging Face Hub، بمحرّك HTTP أو Xet، إلى ذاكرة مؤقتة بنمط Hub أو إلى مجلد عادي.</td></tr>
+        <tr><td><code>modelscope</code></td><td>واجهة القوائم في ModelScope ونقطة HTTPS لكل ملف. يُتحقَّق من كل ملف مقابل sha256 الذي نشره الموقع؛ والمراجعة الافتراضية <code>master</code>.</td></tr>
+        <tr><td><code>pirateface</code></td><td>بحث في القائمة ثم ملف تورنت يُجلب بأداة <code>aria2c</code> يثبّتها المستخدم. المشاركة بعد التنزيل معطّلة. يحتاج إلى <code>--local-dir</code>.</td></tr>
+      </tbody>
+    </table>
+<pre><code>mdl download Qwen/Qwen3-0.6B --source modelscope --local-dir ./model
+mdl download AI-ModelScope/ShareGPT-4o --source modelscope --type dataset --dry-run</code></pre>
+    <p>المتغير <code>MODELSCOPE_API</code> يوجّه مصدر ModelScope إلى مرآة، و<code>MODELSCOPE_API_TOKEN</code> (أو <code>MODELSCOPE_TOKEN</code>) يُرسَل للمستودعات الخاصة، ولا يُرسَل أبداً إلى غير خوادم ModelScope. وملف ModelScope بلا بصمة منشورة لا يمكن التحقق منه، فيذهب إلى <code>--local-dir</code> لا إلى الذاكرة المؤقتة.</p>
+
+    <h2>خيارات مهمّة</h2>
+    <table>
+      <tbody>
+        <tr><td><code>--type</code></td><td><code>model</code> أو <code>dataset</code> أو <code>space</code>.</td></tr>
+        <tr><td><code>--revision</code></td><td>فرع أو وسم أو إيداع.</td></tr>
+        <tr><td><code>--include</code> / <code>--exclude</code></td><td>أنماط ملفات، تتكرّر. الطريقة المعتادة لتجنّب 30&nbsp;GB من ملفات safetensors لا تحتاجها.</td></tr>
+        <tr><td><code>--cache-dir</code> / <code>--local-dir</code></td><td>الذاكرة المؤقتة بنمط Hub، أو مجلد عادي تملكه.</td></tr>
+        <tr><td><code>--force-download</code></td><td>اجلب من جديد حتى لو بدا الملف مكتملاً.</td></tr>
+        <tr><td><code>--verify auto|always|never</code></td><td>فحص الحجم والبصمة. <code>auto</code> هو الافتراضي.</td></tr>
+        <tr><td><code>--max-workers</code>, <code>--connections</code></td><td>كم ملفاً، وكم اتصالاً لكل ملف.</td></tr>
+        <tr><td><code>--max-speed</code></td><td>مثلاً <code>5M</code>، حين تتشارك الخط مع غيرك.</td></tr>
+        <tr><td><code>--source hf|modelscope|pirateface</code></td><td>من أيّ مستودع تأتي البيانات. Hugging Face افتراضياً.</td></tr>
+        <tr><td><code>--engine auto|http|xet</code></td><td>محرّك النقل في مصدر Hugging Face. HTTP هو الافتراضي.</td></tr>
+        <tr><td><code>--json</code>, <code>--quiet</code></td><td>للسكربتات.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>نقل يصمد</h2>
+    <p>التنزيلات مقسّمة ويمكن استئنافها: النقل الذي يقطعه سبات الجهاز أو انقطاع الاتصال أو <kbd>Ctrl</kbd>+<kbd>C</kbd> يكمل من حيث توقف بدل أن يبدأ من جديد. والتحقق يقارن ما وصل بما يقوله الموقع عن الملف.</p>
+    <p>Xet اختياري. مع <code>--engine auto</code> أو <code>xet</code> تجرّبه أداة التنزيل، وإن تعثّر عادت إلى HTTP وتجاوزت Xet على ذلك الخادم 24 ساعة. لا داعي لأن تفكر فيه.</p>
+
+    <h2>اتركها تعمل</h2>
+<pre><code>mdl download &lt;repo&gt; --detach         # enqueue and return immediately
+mdl queue list | show &lt;id&gt; | pause &lt;id&gt; | resume &lt;id&gt; | cancel &lt;id&gt; | clear
+mdl daemon                           # run the daemon in the foreground</code></pre>
+    <p>قائمة الانتظار دائمة، فيمكن إيقاف تنزيل بحجم 60&nbsp;GB مساءً واستئنافه في اليوم التالي دون إعادة قراءة الخطة.</p>
+
+    <h2>الرموز</h2>
+<pre><code>mdl auth login        # paste a token, or use the browser device flow
+mdl auth whoami
+mdl auth list
+mdl auth token        # prints the active token to stdout
+mdl auth logout</code></pre>
+    <p>يُقرأ الرمز من <code>--token</code>، ثم <code>HF_TOKEN</code> / <code>HUGGING_FACE_HUB_TOKEN</code>، ثم الرموز المحفوظة. المستودعات المقيّدة تعمل بالطريقة نفسها؛ ولا شيء يحتاج إلى الرمز إن كان المستودع عاماً.</p>
+
+    <h2>رخصتان، عن قصد</h2>
+    <ul>
+      <li><strong><code>hfd-core</code></strong>، مكتبة التنزيل: Apache 2.0. ضمّنها في أي شيء، حتى التجاري.</li>
+      <li><strong>كل ما عدا ذلك</strong>، ومنه الأمر <code>mdl</code>: PolyForm Noncommercial 1.0.0. الاستخدام التجاري يحتاج إلى اتفاق مكتوب.</li>
+    </ul>
+    <p>هذا التقسيم مقصود: القطع التي تريد برامج أخرى ربطها رخصتها متساهلة، أما الأداة نفسها فليست مجانية للاستخدام التجاري.</p>
+
+    <div class="pager"><a href="engine.html">&rarr; LastEngine</a> <a href="vision.html">التالي: الرؤية &larr;</a></div>
+  </main>
+</div>
+<footer class="foot">
+  <div class="foot-in wrap">
+    <span>Last AI, made by <a href="https://omarbarood.is-a.dev/">Omar Barood</a></span>
+    <nav class="foot-nav" aria-label="التذييل">
+      <a href="../downloads.html">التنزيلات</a>
+      <a href="../docs/" aria-current="page">التوثيق</a>
+      <a href="https://github.com/TheSyrianDev/LastAI">GitHub</a>
+      <a href="https://github.com/TheSyrianDev/LastAI/blob/main/LICENSE">PolyForm NC 1.0.0</a>
+    <button class="prefs-open" type="button" data-prefs-open>التفضيلات</button>
+    </nav>
+  </div>
+</footer>
+
+<script src="../../ls.js" defer></script>
+</body>
+</html>

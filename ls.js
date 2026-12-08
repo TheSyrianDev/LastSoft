@@ -3,6 +3,20 @@
 // up in turn, and copy buttons on code blocks.
 // Everything works without this file; it only adds polish.
 
+// Words this file writes into the page, in the page's language (the Arabic pages live under ar/).
+const AR = document.documentElement.lang === "ar";
+const SAY = AR
+  ? { menu: "القائمة", close: "إغلاق", copy: "نسخ", copied: "نُسخ", select: "حدّده", toLight: "التبديل إلى الوضع الفاتح", toDark: "التبديل إلى الوضع الداكن",
+      prefs: "التفضيلات", prefsText: "اختر كيف تريد أن ترى الموقع. «تلقائي» يتبع نظامك.", theme: "الوضع", auto: "تلقائي", light: "فاتح", dark: "داكن",
+      lang: "اللغة", save: "حفظ" }
+  : { menu: "Menu", close: "Close", copy: "Copy", copied: "Copied", select: "Select it", toLight: "Switch to light theme", toDark: "Switch to dark theme",
+      prefs: "Preferences", prefsText: "Pick how you want to see the site. Auto follows your system.", theme: "Theme", auto: "Auto", light: "Light", dark: "Dark",
+      lang: "Language", save: "Save" };
+const otherLang = () => {
+  const m = location.pathname.match(/^(.*?\/LastSoft\/)(ar\/)?(.*)$/) || ["", "/", "", location.pathname.replace(/^\//, "")];
+  return m[1] + (m[2] ? "" : "ar/") + m[3] + location.hash;
+};
+
 (function () {
   // Menu on narrow screens.
   const top = document.querySelector(".top");
@@ -10,7 +24,7 @@
   if (top && menu) {
     const set = (open) => {
       menu.setAttribute("aria-expanded", String(open));
-      menu.textContent = open ? "Close" : "Menu";
+      menu.textContent = open ? SAY.close : SAY.menu;
       if (open) top.dataset.open = "";
       else delete top.dataset.open;
     };
@@ -87,14 +101,14 @@
       const holder = button.closest(".code");
       try {
         await navigator.clipboard.writeText(holder.dataset.copy || "");
-        button.textContent = "Copied";
+        button.textContent = SAY.copied;
         button.dataset.copied = "";
       } catch {
-        button.textContent = "Select it";
+        button.textContent = SAY.select;
         getSelection().selectAllChildren(holder.querySelector("code"));
       }
       setTimeout(() => {
-        button.textContent = "Copy";
+        button.textContent = SAY.copy;
         delete button.dataset.copied;
       }, 1800);
     });
@@ -150,7 +164,7 @@
       el.setAttribute("media", !forced ? el.dataset.media : (forced === "dark") === wantsDark ? "all" : "not all");
     });
     document.querySelectorAll("[data-theme-toggle]").forEach((b) =>
-      b.setAttribute("aria-label", current() === "dark" ? "Switch to light theme" : "Switch to dark theme"));
+      b.setAttribute("aria-label", current() === "dark" ? SAY.toLight : SAY.toDark));
     document.dispatchEvent(new CustomEvent("themechange", { detail: current() }));
   };
   document.querySelectorAll("[data-theme-toggle]").forEach((b) =>
@@ -263,9 +277,10 @@
     dlg.setAttribute("aria-labelledby", "prefs-title");
     const opt = (value, label) => `<label><input type="radio" name="theme" value="${value}">${label}</label>`;
     dlg.innerHTML = `<form method="dialog" class="prefs-in">
-      <div><h2 id="prefs-title">Preferences</h2><p>Pick how you want to see the site. Auto follows your system.</p></div>
-      <fieldset><legend>Theme</legend><div class="seg">${opt("auto", "Auto")}${opt("light", "Light")}${opt("dark", "Dark")}</div></fieldset>
-      <button class="prefs-go" type="submit" value="ok">Save</button>
+      <div><h2 id="prefs-title">${SAY.prefs}</h2><p>${SAY.prefsText}</p></div>
+      <fieldset><legend>${SAY.theme}</legend><div class="seg">${opt("auto", SAY.auto)}${opt("light", SAY.light)}${opt("dark", SAY.dark)}</div></fieldset>
+      <fieldset><legend>${SAY.lang}</legend><div class="seg"><label><input type="radio" name="lang" value="en">English</label><label lang="ar"><input type="radio" name="lang" value="ar">العربية</label></div></fieldset>
+      <button class="prefs-go" type="submit" value="ok">${SAY.save}</button>
     </form>`;
     document.body.append(dlg);
     dlg.querySelectorAll(".seg").forEach((seg) => thumbs.push(thumb(seg)));
@@ -280,6 +295,9 @@
       set("tsd-theme", theme === "auto" ? null : theme);
       set("tsd-prefs", "1");
       document.dispatchEvent(new CustomEvent("themeset", { detail: theme }));
+      const lang = form.lang.value;
+      set("tsd-lang", lang);
+      if ((lang === "ar") !== AR) location.href = otherLang();
     });
     /* Escape keeps whatever is saved: put the preview back */
     dlg.addEventListener("cancel", () => {
@@ -288,12 +306,16 @@
   };
   const open = () => {
     if (!dlg) build();
-    dlg.querySelector("form").theme.value = get("tsd-theme") || "auto";
+    const f = dlg.querySelector("form");
+    f.theme.value = get("tsd-theme") || "auto";
+    f.lang.value = AR ? "ar" : "en";
     dlg.showModal();
     thumbs.forEach((sync) => sync());
     dlg.querySelector(".prefs-go").focus();
   };
   document.querySelectorAll("[data-prefs-open]").forEach((b) => b.addEventListener("click", open));
+  /* the header's language button: remember the choice, else the saved language would send the visitor back */
+  document.querySelectorAll("[data-lang-switch]").forEach((a) => a.addEventListener("click", () => set("tsd-lang", a.dataset.langSwitch)));
 })();
 
 // The mark in the header follows the pointer with its eyes, like the big one.

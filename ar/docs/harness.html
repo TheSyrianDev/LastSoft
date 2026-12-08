@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var g;try{g=localStorage.getItem("tsd-lang")}catch(e){}var p=location.pathname,m=p.match(/^(.*?\/LastSoft\/)(ar\/)?(.*)$/);if(!m)return;var a=!!m[2];if(g==="ar"&&!a)location.replace(m[1]+"ar/"+m[3]+location.hash);else if(g==="en"&&a)location.replace(m[1]+m[3]+location.hash)})();</script>
+<title>LastHarness · التوثيق</title>
+<meta name="description" content="توثيق LastHarness: النواة، والعملاء، وطبقة المزوّدين، وأذونات الأدوات، والذاكرة، وحلقة الفريق، وسجل المصاريف، دون أداة تنزيل ودون محرّك تشغيل خاص به.">
+<link rel="alternate" hreflang="en" href="https://omarbarood.is-a.dev/LastSoft/docs/harness.html">
+<link rel="alternate" hreflang="ar" href="https://omarbarood.is-a.dev/LastSoft/ar/docs/harness.html">
+<link rel="icon" href="../../assets/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="icon" href="../../assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="../../assets/lastai.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:title" content="LastHarness · التوثيق">
+<meta property="og:image" content="https://omarbarood.is-a.dev/LastSoft/assets/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://omarbarood.is-a.dev/LastSoft/assets/share-card.jpg">
+<meta property="og:image:alt" content="الصفحة الرئيسية لـ Last AI: آخر تطبيق ذكاء اصطناعي ستحتاجه، وبجانبه تميمته السوداء.">
+<meta name="theme-color" content="#f2ead6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15251c" media="(prefers-color-scheme: dark)">
+<script>(function(){var t;try{if(localStorage.getItem("tsd-theme")==null&&localStorage.getItem("lastai-theme")!=null){localStorage.setItem("tsd-theme",localStorage.getItem("lastai-theme"));localStorage.removeItem("lastai-theme")}t=localStorage.getItem("tsd-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="preload" href="../../assets/fonts/quicksand-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../ls.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<div class="world" aria-hidden="true"><i class="w-a"></i><i class="w-b"></i><i class="w-c"></i></div>
+
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../" aria-label="Last AI، الصفحة الرئيسية">
+      <img class="brand-mark brand-mark-dark" src="../../assets/brand/logo-dark.png" alt="" width="256" height="255">
+      <img class="brand-mark brand-mark-light" src="../../assets/brand/logo-light.png" alt="" width="256" height="255">
+      <span class="b-word">last <span class="b-word-accent">AI</span></span>
+    </a>
+    <nav class="top-nav" id="top-nav" aria-label="الموقع">
+      <a href="../#runs">ما الذي يعمل وأين</a>
+      <a href="../#team">الأقسام</a>
+      <a href="../#parts">الأجزاء</a>
+      <a href="../docs/" aria-current="page">التوثيق</a>
+      <a href="https://github.com/TheSyrianDev/LastAI">الشيفرة</a>
+    </nav>
+    <div class="top-end">
+      <a class="theme-btn lang-btn" href="../../docs/harness.html" hreflang="en" lang="en" data-lang-switch="en" aria-label="English">EN</a>
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="تبديل المظهر"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+      <a class="btn btn-solid btn-sm" href="../downloads.html">تنزيل</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">القائمة</button>
+    </div>
+  </div>
+</header>
+
+<div class="doc-shell wrap">
+  <aside class="doc-side">
+    <h2>المجموعة</h2>
+    <ul>
+      <li><a href="./">نظرة عامة</a></li>
+      <li><a href="vision.html">الرؤية</a></li>
+    </ul>
+    <h2>الأجزاء</h2>
+    <ul>
+      <li><a href="lastai.html">Last AI <code>LAI</code></a></li>
+      <li><a href="harness.html" aria-current="page">LastHarness <code>LH</code></a></li>
+      <li><a href="engine.html">LastEngine <code>LE</code></a></li>
+      <li><a href="model-downloader.html">Model-Downloader <code>MDL</code></a></li>
+    </ul>
+    <h2>روابط أخرى</h2>
+    <ul>
+      <li><a href="../">موقع Last AI</a></li>
+      <li><a href="../downloads.html">التنزيلات</a></li>
+      <li><a href="https://github.com/TheSyrianDev">GitHub</a></li>
+    </ul>
+  </aside>
+
+  <main class="doc" id="main">
+    <p class="eyebrow">الجزء LH · الحزام</p>
+    <h1>LastHarness</h1>
+    <p class="lede">الجزء الذي يدير الدور. أعطه نموذجاً وهدفاً فيدور: يبني الطلب، ويستدعي المزوّد، ويشغّل الأدوات التي تسمح بها قاعدة الأذونات، ويكتب ما يستحق الحفظ، ويتوقف حين يتحقق الهدف.</p>
+
+    <div class="note">
+      <p>LastHarness هو الإطار داخل Last AI، منشور في <a href="https://github.com/TheSyrianDev/LastHarness">مستودعه الخاص</a>: الفرع <code>main</code> هو الاستوديو وحده، و<code>omarchy</code> هو النسخة التي تتبع سمة سطح المكتب. إنه الشيفرة نفسها في Last AI، وليس تنزيلاً منفصلاً.</p>
+    </div>
+
+    <h2>ما فيه</h2>
+    <table>
+      <thead><tr><th>القطعة</th><th>المسؤولية</th></tr></thead>
+      <tbody>
+        <tr><td>النواة</td><td>الحالة، وحلقة الدور، وواجهة HTTP على loopback، والرمز الذي يقدّمه العملاء.</td></tr>
+        <tr><td>العملاء</td><td>تطبيق للطرفية، وتطبيق لسطح المكتب، وصفحات متصفح مربوطة، وقنوات مراسلة، وكلها خفيفة.</td></tr>
+        <tr><td>طبقة المزوّدين</td><td>بيئات التشغيل المحلية وواجهات السحابة خلف شكل واحد. المفاتيح بالإشارة إليها، ولا تُحفظ في الإعدادات أبداً.</td></tr>
+        <tr><td>الأدوات</td><td>قراءة الملفات وكتابتها، والطرفية، والبحث، وخوادم MCP، وكل منها خلف قاعدة أذونات متدرّجة.</td></tr>
+        <tr><td>الذاكرة</td><td>ملاحظات Markdown مع فهرس في قاعدة بيانات. الملفات هي الحقيقة، والفهرس مجرد ذاكرة مؤقتة.</td></tr>
+        <tr><td>التعلّم</td><td>القواعد والأسلوب والمهارات كأجزاء منفصلة من الطلب، بإصدارات، ويُسجَّل تطبيقها.</td></tr>
+        <tr><td>الفريق</td><td>الأقسام والعاملون بأدوارهم كملفات Markdown، وحلقة التخطيط والتنفيذ والتحقق، والتداخل، والاستقلالية.</td></tr>
+        <tr><td>المصاريف</td><td>سجل بكلفة كل استدعاء لمزوّد، محسوبة من جدول أسعارك أنت.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>ما ليس فيه عن قصد</h2>
+    <ul>
+      <li><strong>لا أداة تنزيل.</strong> لا يجلب النماذج؛ هذا عمل Model-Downloader، والاستوديو يستدعيه.</li>
+      <li><strong>لا محرّك تشغيل.</strong> يتكلّم مع خادم تدلّه عليه. اليوم هو llama-swap أو llama.cpp أو Ollama أو LM Studio أو واجهة سحابية.</li>
+      <li><strong>لا حساب، ولا مرحِّل، ولا مزامنة.</strong> الاتصالات الوحيدة بالشبكة هي التي يتطلّبها طلبك.</li>
+    </ul>
+    <p>لهذا يعمل الحزام مع <em>أي</em> خادم متوافق مع OpenAI. إن كنت تشغّل نموذجاً بأداة أخرى أصلاً، فالحزام هو كل ما تحتاجه من المنتج.</p>
+
+    <h2>حلقة الدور</h2>
+    <ol>
+      <li><strong>بناء الطلب.</strong> الطلب الأساسي أولاً، ثم الأجزاء المتعلَّمة (القواعد والأسلوب والمهارات) بالترتيب، ثم ما تحتاجه هذه المهمة من الذاكرة. الطلب الأساسي لا يُعاد كتابته؛ النص المتعلَّم يُضاف إليه، وكل إصدار يُحفظ.</li>
+      <li><strong>استدعاء المزوّد.</strong> طلب واحد لكل خطوة، إلى النموذج المسند إلى العامل. والبث إلى العميل الذي طلب.</li>
+      <li><strong>بوابة الأدوات.</strong> كل استدعاء أداة يمرّ بقاعدة درجته: قراءة حرّة، وكتابة تسأل مرة، وسؤال دائم لكل ما يغادر الجهاز أو يتلف بيانات.</li>
+      <li><strong>الآثار والمصاريف.</strong> نتائج الأدوات تُضاف؛ وكلفة المزوّد تُسجَّل في السجل؛ ويُؤخذ قفل الجهاز حين تحتاج مهمة بطاقة الرسوميات وحدها.</li>
+      <li><strong>التحقق والمتابعة.</strong> تُفحص الخطوة مقابل هدفها. الفاشلة تُعاد، أو تنتقل إلى نموذج آخر، أو ينجزها القائد، أو تعود إليك مع المحاولات.</li>
+    </ol>
+
+    <h2>الاستخدام</h2>
+    <p>ابنِ النواة وعميل الطرفية دون تطبيق سطح المكتب:</p>
+<pre><code>cargo build --release -p lh-core -p lh-tui
+
+./target/release/lai setup
+./target/release/lastaid      # 127.0.0.1:7842, token in $XDG_RUNTIME_DIR/lastai/token
+./target/release/lai</code></pre>
+    <p>وجّه عميلاً إلى نواة أخرى بالخيارين <code>--url</code> و<code>--token-file</code>. والنواة تقبل خيارات تتجاوز <code>config.toml</code>، وهكذا تعمل نسخة اختبار على مخزن مؤقت:</p>
+<pre><code>scripts/smoke-headless.sh      # starts lhd on a temp store, exercises the HTTP API</code></pre>
+
+    <h2>أجزاء الطلب، بالترتيب</h2>
+    <table>
+      <tbody>
+        <tr><td>الأساس</td><td>تعليمات الحزام الخاصة بالحلقة. لا يعدّلها التعلّم أبداً.</td></tr>
+        <tr><td>القواعد</td><td>عادات وافقت عليها. مرقّمة، وتُحذف واحدة واحدة.</td></tr>
+        <tr><td>الأسلوب</td><td>كيف تريد أن تُكتب الإجابات. جزء منفصل، لا إعادة كتابة للأساس.</td></tr>
+        <tr><td>المهارات</td><td>إجراءات يستطيع العامل اتّباعها، تُحمَّل عند الحاجة.</td></tr>
+        <tr><td>الذاكرة</td><td>ملاحظات تخصّ هذه المهمة، تُسترجع من ملفات Markdown.</td></tr>
+      </tbody>
+    </table>
+    <p>كل ما يُطبَّق دون سؤال يُسجَّل في سجل النشاط، فيمكن ردّ أي إجابة غير متوقعة إلى الجزء الذي شكّلها.</p>
+
+    <h2>حدود تستحق الذكر</h2>
+    <ul>
+      <li>النواة لا ترتبط إلا بـ loopback. الوصول عن بُعد يكون عبر متصفح مربوط أو قناة شغّلتها أنت، لا عبر منفذ مفتوح.</li>
+      <li>خوادم MCP لا تفعل شيئاً حتى توافق عليها؛ ولا يجلب مجلد مشروع خوادمه الخاصة إلا إذا وثقت به بالأمر <code>lh trust</code>.</li>
+      <li>يمكن لعاملي الفريق أن يتشاركوا نموذجاً أو يتوزّعوا على عدة نماذج، والخطوات على النموذج نفسه تُجمَّع كي لا يُحمَّل شيء مرتين بلا داعٍ.</li>
+    </ul>
+
+    <div class="pager"><a href="lastai.html">&rarr; Last AI</a> <a href="engine.html">التالي: LastEngine &larr;</a></div>
+  </main>
+</div>
+<footer class="foot">
+  <div class="foot-in wrap">
+    <span>Last AI, made by <a href="https://omarbarood.is-a.dev/">Omar Barood</a></span>
+    <nav class="foot-nav" aria-label="التذييل">
+      <a href="../downloads.html">التنزيلات</a>
+      <a href="../docs/" aria-current="page">التوثيق</a>
+      <a href="https://github.com/TheSyrianDev/LastAI">GitHub</a>
+      <a href="https://github.com/TheSyrianDev/LastAI/blob/main/LICENSE">PolyForm NC 1.0.0</a>
+    <button class="prefs-open" type="button" data-prefs-open>التفضيلات</button>
+    </nav>
+  </div>
+</footer>
+
+<script src="../../ls.js" defer></script>
+</body>
+</html>
