@@ -459,3 +459,48 @@ body { background: transparent; }
 @keyframes world-b { from { transform: translate3d(3%, 2%, 0); } to { transform: translate3d(-4%, -4%, 0) scale(1.05); } }
 @media (prefers-reduced-motion: reduce) { .world i { animation: none; } }
 :root[data-hidden] .world i { animation-play-state: paused; }
+
+/* ---------- liquid glass on the surfaces (not the content cards: those stay plain) ----------
+   One recipe for the header bar (a floating bar once the page scrolls), the docs side panel, the footer,
+   the small round buttons. Browsers without backdrop-filter get a solid panel (bottom of this block). */
+:root {
+  --glass-bg: linear-gradient(160deg, color-mix(in srgb, var(--color-ink) 8%, transparent), color-mix(in srgb, var(--color-paper) 44%, transparent) 60%);
+  --glass-blur: blur(18px) saturate(1.6);
+  --glass-edge: 1px solid color-mix(in srgb, var(--color-ink) 15%, transparent);
+  --glass-shine: inset 0 1px 0 color-mix(in srgb, #fff 26%, transparent);
+  --glass-shadow: 0 18px 50px -26px rgba(0, 0, 0, 0.5);
+}
+/* header: the frosted veil gives way to a floating glass bar once the page scrolls */
+.top { top: 0.5rem; }
+:root[data-scrolled] .top::before { display: none; }
+.top-in { transition: background 250ms ease, box-shadow 250ms ease, border-color 250ms ease, padding 250ms ease; border: 1px solid transparent; border-radius: 999px; }
+:root[data-scrolled] .top-in {
+  padding-inline: 1rem;
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: var(--glass-edge); box-shadow: var(--glass-shine), var(--glass-shadow);
+}
+/* side panel (docs) and footer: glass panels */
+.doc-side {
+  padding: var(--space-xs) var(--space-md) var(--space-md);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: var(--glass-edge); box-shadow: var(--glass-shine), var(--glass-shadow);
+}
+.foot-in {
+  margin-bottom: var(--space-lg);
+  padding-inline: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: var(--glass-edge); box-shadow: var(--glass-shine), var(--glass-shadow);
+}
+.foot::before { display: none; }
+/* small round controls */
+.theme-btn, .menu-btn, .btn-line, .btn-ghost {
+  background: var(--glass-bg); -webkit-backdrop-filter: blur(10px) saturate(1.5); backdrop-filter: blur(10px) saturate(1.5);
+  box-shadow: var(--glass-shine);
+}
+.theme-btn:hover, .menu-btn:hover, .btn-line:hover, .btn-ghost:hover { background: var(--glass-bg); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-scrolled] .top-in, .doc-side, .foot-in { background: var(--color-paper-2); }
+  .theme-btn, .menu-btn, .btn-line, .btn-ghost { background: var(--color-paper-2); }
+}

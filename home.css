@@ -440,3 +440,15 @@ main > .facts-wrap { padding-block: var(--space-2xl); }
 .wf-live .hero h1 { opacity: calc(1 - var(--hf, 0)); }
 .fly-word { position: fixed; left: 0; top: 0; z-index: 13; pointer-events: none; transform-origin: 0 0; white-space: nowrap; line-height: normal; font-family: "Quicksand", var(--font-body); font-weight: 700; opacity: calc(1 - var(--dockw, 0)); }
 .fly-word .h-word { visibility: visible; word-spacing: -0.14em; letter-spacing: -0.01em; }
+
+/* ---------- liquid glass: home chips (small round surfaces; cards stay plain) ---------- */
+.chip {
+  background: var(--glass-bg); -webkit-backdrop-filter: blur(10px) saturate(1.5); backdrop-filter: blur(10px) saturate(1.5);
+  box-shadow: var(--glass-shine);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .chip { background: var(--color-paper-3); }
+}
+
+/* ---------- hero fits one screen: the headline also scales with the screen height ---------- */
+.hero h1 { font-size: min(var(--text-display), 11svh); }
