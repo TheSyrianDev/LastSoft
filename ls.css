@@ -539,3 +539,25 @@ body { background: transparent; }
 @media (prefers-reduced-motion: reduce) { .prefs[open] { animation: none; } }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .prefs-in { background: var(--color-paper-2); } }
 .foot .prefs-open { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+/* phone: the floating bar must keep the logo and the buttons on one row (the extra side padding wrapped them
+   under the logo after the first scroll), and the open menu is a rounded panel, not a 999px pill */
+@media (max-width: 760px) {
+  :root[data-scrolled] .top-in { width: calc(100% - 1rem); padding-inline: 0.85rem 0.45rem; }
+  .top-end { flex-wrap: nowrap; }
+  .top[data-open] { background: none; }
+  .top[data-open] .top-in {
+    border-radius: 1.5rem; padding-inline: 0.85rem 0.45rem; width: calc(100% - 1rem);
+    background: var(--color-paper); border: var(--glass-edge); box-shadow: var(--glass-shadow);
+  }
+}
+@media (max-width: 380px) {
+  .top-in, :root[data-scrolled] .top-in { gap: 0.4rem; padding-inline: 0.6rem 0.35rem; }
+  .top-end { gap: 0.3rem; }
+  .brand { font-size: 1.3rem; }
+  .top-end .btn-sm { padding-inline: 0.6rem; }
+}
+@media (max-width: 340px) {
+  .brand { font-size: 1.15rem; }
+  .top-end .btn-sm { padding-inline: 0.45rem; font-size: 0.8rem; }
+}
